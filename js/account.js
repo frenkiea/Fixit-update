@@ -268,7 +268,7 @@
         chip.classList.add('is-in');
         chip.setAttribute('aria-label', 'Trang thành viên của ' + user.name);
       } else {
-        label.textContent = 'Log in';
+        label.textContent = 'Đăng nhập';
         while (ava.firstChild) ava.removeChild(ava.firstChild);
         chip.classList.remove('is-in');
         chip.removeAttribute('aria-label');

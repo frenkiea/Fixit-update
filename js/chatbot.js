@@ -76,11 +76,11 @@ function FX(u) { return (u && !/^(https?:|mailto:|#)/.test(u)) ? ROOTP + u : u; 
     var p = idx.pack;
     return {
       text: [
-        'Student Pack giá ' + p.priceText + ' cho một thiết bị, thay vì ' + p.sumText + ' nếu đặt lẻ (tiết kiệm ' + p.savedText + ').',
+        'Gói sinh viên giá ' + p.priceText + ' cho một thiết bị, thay vì ' + p.sumText + ' nếu đặt lẻ (tiết kiệm ' + p.savedText + ').',
         'Gói gồm: ' + p.includes.join('; ') + '.',
         'Điều kiện: ' + p.conditions.join('; ') + '.'
       ],
-      links: [{ label: 'Xem Student Pack', url: p.url }]
+      links: [{ label: 'Xem Gói sinh viên', url: p.url }]
     };
   }
 
@@ -94,7 +94,7 @@ function FX(u) { return (u && !/^(https?:|mailto:|#)/.test(u)) ? ROOTP + u : u; 
       return {
         text: ['Từ mô tả của bạn, các dịch vụ sau có thể phù hợp (xếp theo mức khớp):'],
         items: matches.slice(0, 3).map(function (m) { return svcItem(m.s); }),
-        links: [{ label: 'Không chắc? Thử Find your fix', url: idx.site.links.fix }]
+        links: [{ label: 'Không chắc? Thử Chẩn đoán lỗi', url: idx.site.links.fix }]
       };
     }
 
@@ -128,11 +128,11 @@ function FX(u) { return (u && !/^(https?:|mailto:|#)/.test(u)) ? ROOTP + u : u; 
   function fallback(idx) {
     return {
       text: [
-        'Mình chỉ trả lời được các câu hỏi về nội dung trang web FixIT Student: dịch vụ, giá, Student Pack, đặt lịch, thanh toán, bảo hành và liên hệ.',
+        'Mình chỉ trả lời được các câu hỏi về nội dung trang web FixIT Student: dịch vụ, giá, Gói sinh viên, đặt lịch, thanh toán, bảo hành và liên hệ.',
         'Bạn có thể thử hỏi lại bằng từ khóa khác, ví dụ: "máy nóng quạt kêu", "Python báo lỗi No module named", "giờ làm việc".'
       ],
       links: [
-        { label: 'Find your fix', url: idx.site.links.fix },
+        { label: 'Chẩn đoán lỗi', url: idx.site.links.fix },
         { label: 'Câu hỏi thường gặp', url: idx.site.links.faq },
         { label: 'Liên hệ', url: idx.site.links.contact }
       ]
@@ -217,7 +217,7 @@ function FX(u) { return (u && !/^(https?:|mailto:|#)/.test(u)) ? ROOTP + u : u; 
 
   var CHIPS = [
     'Các dịch vụ và giá',
-    'Student Pack có gì?',
+    'Gói sinh viên có gì?',
     'Máy tôi nóng, quạt kêu to',
     'Đặt lịch như thế nào?',
     'Giờ làm việc'
@@ -324,7 +324,7 @@ function FX(u) { return (u && !/^(https?:|mailto:|#)/.test(u)) ? ROOTP + u : u; 
       buildChips();
       renderBot({ text: [
         'Chào bạn, mình là trợ lý tự động của FixIT Student.',
-        'Bạn có thể hỏi về dịch vụ, giá, Student Pack, đặt lịch, thanh toán, bảo hành, hoặc mô tả lỗi của máy để mình gợi ý dịch vụ phù hợp.'
+        'Bạn có thể hỏi về dịch vụ, giá, Gói sinh viên, đặt lịch, thanh toán, bảo hành, hoặc mô tả lỗi của máy để mình gợi ý dịch vụ phù hợp.'
       ] });
       loadIndex().catch(function () {});
     }

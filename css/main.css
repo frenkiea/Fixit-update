@@ -1998,7 +1998,7 @@ html.theme-fade, html.theme-fade *, html.theme-fade *::before, html.theme-fade *
 
 /* ---------- Nút tài khoản trên header ---------- */
 /* Cùng khung với nút "Giỏ hàng" (btn--secondary btn--small): viền tím 1px, bo tròn, cùng khoảng đệm và cỡ chữ,
-   nên ba nút Log in, Giỏ hàng, Đặt lịch cao bằng nhau */
+   nên ba nút Đăng nhập, Giỏ hàng, Đặt lịch cao bằng nhau */
 .account-chip {
   display: inline-flex; align-items: center; gap: var(--space-2); max-width: 124px; padding: var(--space-2) var(--space-5);
   border: 1px solid var(--color-accent); border-radius: var(--radius-lg); background: transparent; color: var(--color-accent);
@@ -2026,8 +2026,13 @@ html.theme-fade, html.theme-fade *, html.theme-fade *::before, html.theme-fade *
   .header-inner { gap: var(--space-5); }
   .nav-link { padding-inline: var(--space-2); }
 }
-/* Khoảng hẹp nhất của bố cục máy tính: bỏ chữ "Student" cạnh logo để header không bị tràn */
-@media (min-width: 1181px) and (max-width: 1260px) {
+/* Điện thoại: chữ "Danh mục" dài hơn "Menu", nên từ 440px trở xuống chỉ giữ logo tròn (bỏ chữ FixIT),
+   và từ 380px trở xuống thu hẹp khoảng đệm của nút Danh mục, để các nút vừa một hàng */
+@media (max-width: 440px) { .brand > span { display: none; } }
+@media (max-width: 380px) { .header-actions .nav-toggle { padding-inline: 6px; } }
+/* Chữ trên header tiếng Việt dài hơn tiếng Anh: từ 1181px tới 1460px bỏ chữ "Student" cạnh logo
+   (chỉ còn logo và "FixIT") để header không bị tràn, kể cả khi đã đăng nhập và hiện tên. */
+@media (min-width: 1181px) and (max-width: 1460px) {
   .brand-sub { display: none; }
 }
 
@@ -2414,9 +2419,53 @@ kbd { display: inline-block; min-width: 22px; padding: 1px 6px; border: 1px soli
 }
 .video-playing .aurora::before, .video-playing .aurora::after { animation-play-state: paused; }
 
+/* ---------- Nền cả trang: lưới chấm và vài hạt sáng trôi lên (bg.js dựng lớp này) ----------
+   Lưới chấm giống phần đầu trang. Hạt sáng cùng kiểu với hạt sáng trong các khung tối (.hero-motes):
+   chấm tròn nhỏ có quầng tím, bay lên khoảng 520px rồi tắt dần.
+   .page-bg phủ suốt chiều cao trang, nằm sau mọi nội dung và cuộn cùng trang. */
+.page-bg { position: absolute; top: 0; left: 0; width: 100%; z-index: -1; overflow: hidden; pointer-events: none; }
+html.has-page-bg body { background: transparent; }
+/* Lưới chấm của phần đầu trang (.hero::before) được trải ra cả trang: cùng cỡ ô 24px, cùng màu --dot.
+   Hai bên lề rõ, vào giữa nhạt bớt (còn 35%) để không tranh với chữ.
+   Phần đầu trang và các mục nền tím giữ nền đặc như cũ, nên ở đó vẫn là lưới chấm gốc của phần đầu trang. */
+.page-bg::before {
+  content: ""; position: absolute; inset: 0;
+  background-image: radial-gradient(circle, var(--dot) 1px, transparent 1.6px);
+  background-size: 24px 24px;
+  -webkit-mask-image: linear-gradient(90deg, #000 0%, rgba(0, 0, 0, 0.35) 35%, rgba(0, 0, 0, 0.35) 65%, #000 100%);
+  mask-image: linear-gradient(90deg, #000 0%, rgba(0, 0, 0, 0.35) 35%, rgba(0, 0, 0, 0.35) 65%, #000 100%);
+}
+.bg-star {
+  position: absolute; border-radius: 50%; opacity: 0;
+  background: color-mix(in srgb, var(--c-purple) 45%, var(--white));
+  box-shadow: 0 0 6px 1px color-mix(in srgb, var(--c-purple) 50%, transparent), 0 0 16px 4px color-mix(in srgb, var(--c-purple) 40%, transparent);
+  animation: star-rise 16s linear infinite;
+}
+.bg-star--big {
+  background: color-mix(in srgb, var(--c-purple) 55%, var(--white));
+  box-shadow: 0 0 24px 6px color-mix(in srgb, var(--c-purple) 40%, transparent);
+  filter: blur(1px);
+}
+/* chế độ Tối: hạt trắng sáng, quầng tím đậm như trong khung tối */
+[data-theme="dark"] .bg-star { background: color-mix(in srgb, var(--c-purple) 18%, var(--white)); box-shadow: 0 0 6px 1px color-mix(in srgb, var(--white) 70%, transparent), 0 0 18px 4px color-mix(in srgb, var(--c-purple) 85%, transparent); }
+[data-theme="dark"] .bg-star--big { background: color-mix(in srgb, var(--c-purple) 55%, var(--white)); box-shadow: 0 0 28px 8px color-mix(in srgb, var(--c-purple) 70%, transparent); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .bg-star { background: color-mix(in srgb, var(--c-purple) 18%, var(--white)); box-shadow: 0 0 6px 1px color-mix(in srgb, var(--white) 70%, transparent), 0 0 18px 4px color-mix(in srgb, var(--c-purple) 85%, transparent); }
+}
+@keyframes star-rise {
+  0% { transform: translate3d(0, 0, 0); opacity: 0; }
+  14% { opacity: 0.9; }
+  86% { opacity: 0.6; }
+  100% { transform: translate3d(-8px, -520px, 0); opacity: 0; }
+}
+/* hạt ra khỏi màn hình (bg.js gắn is-off): ẩn đi và dừng chuyển động, máy không phải lo.
+   Dùng visibility chứ không dùng display: none, vì hạt vẫn cần giữ chỗ để biết lúc nào nó quay lại màn hình. */
+.bg-star.is-off { visibility: hidden; animation-play-state: paused; }
+
 /* ---------- Người dùng chọn giảm chuyển động ---------- */
 @media (prefers-reduced-motion: reduce) {
   .aurora::before, .aurora::after { animation-duration: 48s; }
+  .bg-star { animation: none; opacity: 0.6; }
   .hv-pain .is-on *, dialog.auth[open], dialog.cmdk[open], .auth-step, .auth-done, .fx-toast, .is-shake { animation: none; }
   .mcard { transition: none; }
 }

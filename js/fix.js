@@ -1,4 +1,4 @@
-/* FixIT Student — Find your fix (cây câu hỏi rule-based từ data/fix.yaml) */
+/* FixIT Student — Chẩn đoán lỗi (cây câu hỏi rule-based từ data/fix.yaml) */
 (function () {
   'use strict';
   var root = document.querySelector('[data-fix-app]');
@@ -150,7 +150,7 @@
       var msg, slug;
       if (n === 0) { msg = 'Chưa chọn dấu hiệu nào. Đánh dấu những gì bạn thấy ở máy của mình.'; }
       else if (n <= 1) { msg = 'Máy của bạn ổn, mới có ' + n + ' dấu hiệu. Nên kiểm tra định kỳ mỗi học kỳ.'; }
-      else if (n <= 3) { msg = 'Có ' + n + ' dấu hiệu: máy đang bắt đầu quá tải. Một lần Laptop Health Check sẽ giúp máy nhẹ hơn.'; slug = 'laptop-health'; }
+      else if (n <= 3) { msg = 'Có ' + n + ' dấu hiệu: máy đang bắt đầu quá tải. Một lần Kiểm tra sức khỏe laptop sẽ giúp máy nhẹ hơn.'; slug = 'laptop-health'; }
       else { msg = 'Có ' + n + ' dấu hiệu: máy quá tải rõ rệt. Nên sao lưu dữ liệu và kiểm tra sớm.'; slug = 'laptop-health'; }
       while (out.firstChild) out.removeChild(out.firstChild);
       out.appendChild(el('span', null, msg + ' '));

@@ -118,7 +118,7 @@
       var setNav = function (open) {
         nav.classList.toggle('is-open', open);
         toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-        toggle.textContent = open ? 'Đóng' : 'Menu';
+        toggle.textContent = open ? 'Đóng' : 'Danh mục';
       };
       toggle.addEventListener('click', function () { setNav(!nav.classList.contains('is-open')); });
       document.addEventListener('keydown', function (e) {
@@ -180,28 +180,56 @@
       });
     });
 
-    /* Số đếm tăng dần khi cuộn tới (giữ nguyên số nếu giảm chuyển động) */
+    /* Số đếm tăng dần khi cuộn tới (dải "8 dịch vụ · 9.000đ · 7 ngày · 2 cơ sở" và giá Gói sinh viên).
+       - Mỗi số đếm từ 0 lên giá trị trong data-count, mất 1,8 giây, chậm dần về cuối (ease-out).
+       - Các số trong cùng một dải chạy so le nhau 0,18 giây, từ trái sang phải.
+       - Đếm xong thì số "nảy" nhẹ và lóe sáng một chút (class is-counted, CSS lo phần hiệu ứng).
+       - Người dùng bật "giảm chuyển động" thì giữ nguyên số, không đếm. */
     var counters = document.querySelectorAll('[data-count]');
+    var COUNT_MS = 1800;   /* thời gian đếm của mỗi số */
+    var STAGGER_MS = 180;  /* độ lệch giữa hai số liền nhau trong một dải */
+
+    function runCount(el) {
+      var to = Number(el.getAttribute('data-count'));
+      var fmt = el.getAttribute('data-format');
+      if (!isFinite(to)) return;
+
+      /* vị trí của số này trong dải (0, 1, 2, 3) để tính độ lệch thời gian */
+      var box = el.closest('.stat, .pack-stat') || el;
+      var order = 0;
+      if (box.parentElement) order = Array.prototype.indexOf.call(box.parentElement.children, box);
+      if (order < 0) order = 0;
+
+      el.textContent = fmt === 'vnd' ? vnd(0) : '0';
+      window.setTimeout(function () {
+        var t0 = null;
+        function step(t) {
+          if (t0 === null) t0 = t;
+          var p = Math.min((t - t0) / COUNT_MS, 1);   /* tiến độ từ 0 tới 1 */
+          var e = 1 - Math.pow(1 - p, 3);            /* ease-out: nhanh lúc đầu, chậm dần về cuối */
+          var v = Math.round(to * e);
+          el.textContent = fmt === 'vnd' ? vnd(v) : String(v);
+          if (p < 1) {
+            window.requestAnimationFrame(step);
+          } else {
+            el.classList.add('is-counted');           /* đếm xong: nảy nhẹ và lóe sáng */
+          }
+        }
+        window.requestAnimationFrame(step);
+      }, order * STAGGER_MS);
+    }
+
     if (!reduce && 'IntersectionObserver' in window) {
       var cio = new IntersectionObserver(function (entries) {
         entries.forEach(function (en) {
           if (!en.isIntersecting) return;
-          cio.unobserve(en.target);
-          var el = en.target, to = Number(el.getAttribute('data-count')), fmt = el.getAttribute('data-format');
-          if (!isFinite(to)) return;
-          var t0 = null, dur = 1000;
-          var step = function (t) {
-            if (t0 === null) t0 = t;
-            var p = Math.min((t - t0) / dur, 1), e = 1 - Math.pow(1 - p, 3);
-            var v = Math.round(to * e);
-            el.textContent = fmt === 'vnd' ? vnd(v) : String(v);
-            if (p < 1) window.requestAnimationFrame(step);
-          };
-          window.requestAnimationFrame(step);
+          cio.unobserve(en.target);                  /* mỗi số chỉ đếm một lần */
+          runCount(en.target);
         });
-      }, { threshold: 0.6 });
+      }, { threshold: 1, rootMargin: '0px 0px -12% 0px' });   /* chỉ bắt đầu khi số đã lên hẳn khỏi mép dưới màn hình */
       Array.prototype.forEach.call(counters, function (el) { cio.observe(el); });
     }
+
 
     /* ---------- Thông báo "Đã thêm vào giỏ hàng" ---------- */
     var toastHost = null, toastTimer = null;

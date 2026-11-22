@@ -38,7 +38,7 @@
       input.focus(); return;
     }
     if (!o && code === 'FIX-DEMO') {
-      o = { code: 'FIX-DEMO', items: [{ title: 'Python Environment Setup', price: 29000 }, { title: 'VS Code Setup', price: 9000 }],
+      o = { code: 'FIX-DEMO', items: [{ title: 'Cài đặt môi trường Python', price: 29000 }, { title: 'Cài đặt VS Code', price: 9000 }],
             total: 38000, slot: 'Thứ 2 – Thứ 6, 17:00 – 19:00', paidAt: Date.now() - 4 * 60000 };
     }
     if (!o) {
