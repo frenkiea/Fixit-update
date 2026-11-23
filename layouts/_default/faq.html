@@ -1,0 +1,38 @@
+{{ define "main" }}
+{{ partial "page-hero.html" (dict "title" .Title "lead" .Params.lead "eyebrow" "Hỏi và đáp" "visual" "faq") }}
+<section class="section section--tight">
+  <div class="container duo">
+    {{- /* Cột trái: ô tìm câu hỏi và nút mở trợ lý. Cột phải: các nhóm câu hỏi (data/faq.yaml) */}}
+    <div class="duo-side faq-side">
+      <div class="field">
+        <label for="faq-filter">Tìm trong câu hỏi</label>
+        <input class="input" id="faq-filter" type="search" autocomplete="off" placeholder="Ví dụ: bảo hành, thanh toán, giờ làm việc" data-faq-filter>
+      </div>
+      <p class="muted" data-faq-empty hidden>Không có câu hỏi nào khớp. Hãy thử từ khóa khác hoặc hỏi trợ lý ở góc màn hình.</p>
+      <div class="faq-ask">
+        <p class="muted">Trợ lý tự động, trả lời dựa trên nội dung trang web này.</p>
+        <button class="btn btn--secondary" type="button" data-open-chat>Hỏi FixIT</button>
+      </div>
+    </div>
+
+    <div class="faq-groups">
+
+    {{ range where site.Data.faq.groups "chatOnly" "ne" true }}
+    <section class="faq-group" data-faq-group>
+      <h2 class="h2-sm">{{ .title }}</h2>
+      <div class="faq-list">
+        {{ range .items }}
+        {{ $item := . }}
+        <details class="faq-item" data-faq-item>
+          <summary>{{ .q }}</summary>
+          <p>{{ partial "fill.html" .a }}</p>
+          {{ with .link }}<p><a class="text-link" href="{{ strings.TrimPrefix "/" . | relURL }}">{{ $item.linkLabel | default "Xem thêm" }}</a></p>{{ end }}
+        </details>
+        {{ end }}
+      </div>
+    </section>
+    {{ end }}
+    </div>
+  </div>
+</section>
+{{ end }}

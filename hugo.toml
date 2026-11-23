@@ -1,0 +1,57 @@
+baseURL = "https://fixit-student-8s3.pages.dev/"
+languageCode = "vi"
+defaultContentLanguage = "vi"
+title = "FixIT Student"
+disableKinds = ["taxonomy", "term", "RSS"]
+enableRobotsTXT = true
+
+[params]
+  description = "Dịch vụ cài đặt, sửa lỗi và tư vấn công nghệ dành cho sinh viên, giá sinh viên."
+  slogan = "Fix it fast, built to last"
+  # Câu mô tả ngắn khi gửi link qua Messenger, Zalo, Facebook (thẻ og:description) cho trang chủ và trang dịch vụ
+  shareDescription = "Cài đặt, sửa lỗi và tư vấn công nghệ cho sinh viên. Giá từ 9.000đ, hẹn gặp trực tiếp tại CS1 hoặc CS2."
+  school = "Trường ĐH Khoa học Tự nhiên, ĐHQG-HCM"
+  course = "Đồ án 1 – CSC00006"
+  email = "toilasinhvienhcmus@gmail.com"
+  zalo = "Hẹn trước qua Zalo"
+  hours = "Thứ 2 – Thứ 6: 17:00 – 21:00 · Thứ 7: 08:00 – 12:00"
+  meetingPoint = "CS1: Tầng 1 tòa nhà I, 227 Nguyễn Văn Cừ, Q.5. CS2: sảnh Thư viện, Khu đô thị ĐHQG-HCM, TP. Thủ Đức (hẹn trước qua Zalo)"
+
+[markup.goldmark.renderer]
+  unsafe = true
+
+# Chỉ mục JSON cho chatbot (tạo tự động từ nội dung site)
+[outputFormats.ChatIndex]
+  mediaType = "application/json"
+  baseName = "chatbot-index"
+  isPlainText = true
+  notAlternative = true
+
+[outputs]
+  home = ["HTML", "ChatIndex"]
+
+[menus]
+  [[menus.main]]
+    name = "Trang chủ"
+    pageRef = "/"
+    weight = 5
+  [[menus.main]]
+    name = "Dịch vụ"
+    pageRef = "/services"
+    weight = 10
+  [[menus.main]]
+    name = "Chẩn đoán"
+    pageRef = "/find-your-fix"
+    weight = 20
+  [[menus.main]]
+    name = "Gói sinh viên"
+    pageRef = "/student-pack"
+    weight = 30
+  [[menus.main]]
+    name = "Giới thiệu"
+    pageRef = "/about"
+    weight = 40
+  [[menus.main]]
+    name = "Liên hệ"
+    pageRef = "/contact"
+    weight = 50

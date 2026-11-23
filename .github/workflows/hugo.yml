@@ -1,0 +1,50 @@
+# Tự dựng web bằng Hugo và đăng lên GitHub Pages mỗi khi có code mới trên nhánh main.
+# Cần bật: Settings → Pages → Source = GitHub Actions.
+name: Dựng và đăng web lên GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:        # cho phép bấm chạy tay ở tab Actions
+
+permissions:
+  contents: read            # đọc code trong repo
+  pages: write              # đăng web lên GitHub Pages
+  id-token: write           # xác minh lần đăng này đúng là từ repo này
+
+concurrency:
+  group: pages
+  cancel-in-progress: false # có lần đăng đang chạy thì chờ nó xong, không hủy giữa chừng
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      HUGO_VERSION: 0.147.9
+    steps:
+      - name: Cài Hugo extended
+        run: |
+          wget -q -O hugo.deb https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.deb
+          sudo dpkg -i hugo.deb
+      - name: Lấy code
+        uses: actions/checkout@v4
+      - name: Lấy địa chỉ web của repo
+        id: pages
+        uses: actions/configure-pages@v5
+      - name: Dựng web
+        run: hugo --minify --baseURL "${{ steps.pages.outputs.base_url }}/"
+      - name: Gói thư mục public để đăng
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./public
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Đăng lên GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

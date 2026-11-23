@@ -1,0 +1,16 @@
+{{- /* Thẻ Open Graph: Messenger, Zalo, Facebook, Discord đọc các thẻ này để hiện ảnh, tiêu đề và mô tả khi gửi link.
+       Địa chỉ ảnh phải đầy đủ (có https://), nên dùng absURL: Hugo tự ghép với baseURL của lần dựng. */ -}}
+{{- $title := partial "page-title.html" . -}}
+{{- $desc := site.Params.shareDescription -}}
+{{- if and (not .IsHome) .Description }}{{ $desc = .Description }}{{ end -}}
+<meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ site.Title }}">
+  <meta property="og:locale" content="vi_VN">
+  <meta property="og:title" content="{{ $title }}">
+  <meta property="og:description" content="{{ $desc }}">
+  <meta property="og:url" content="{{ .Permalink }}">
+  <meta property="og:image" content="{{ "images/og.jpg" | absURL }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{ site.Title }}: {{ site.Params.slogan }}">
+  <meta name="twitter:card" content="summary_large_image">

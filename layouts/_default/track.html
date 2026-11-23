@@ -1,0 +1,42 @@
+{{ define "main" }}
+{{ partial "page-hero.html" (dict "title" .Title "lead" .Params.lead "eyebrow" "Bản mô phỏng" "visual" "ticket") }}
+<section class="section section--tight">
+  <div class="container narrow">
+    <div class="track-search-box">
+      <form class="form form--inline" data-track-form novalidate>
+        <div class="field">
+          <label for="t-code">Nhập mã vé hẹn của bạn</label>
+          <input class="input input--code" id="t-code" name="code" type="text" autocomplete="off" placeholder="Ví dụ: FIX-DEMO" maxlength="9" aria-describedby="t-err">
+          <p class="field-error" id="t-err" hidden></p>
+        </div>
+        <button class="btn btn--primary" type="submit">Tra cứu ngay</button>
+      </form>
+      <div class="track-sample">
+        <span>Chưa có mã đơn? Bấm thử ngay:</span>
+        <button class="chip chip--sm" type="button" data-demo-code="FIX-DEMO">FIX-DEMO</button>
+      </div>
+      <p class="track-hint">Đơn bạn đã đặt chỉ xem được khi đã đăng nhập đúng tài khoản. Mọi đơn của bạn cũng nằm ở <a class="text-link" href="{{ "account/" | relURL }}">trang thành viên</a>.</p>
+    </div>
+
+    <div class="track-result track-card" data-track-result hidden>
+      <div class="track-card-head">
+        <div>
+          <p class="panel-label">Mã vé hẹn</p>
+          <h2 class="track-code-title"><span data-t-code></span></h2>
+        </div>
+        <span class="track-badge" data-t-status>Đang kiểm tra</span>
+      </div>
+      <p class="track-meta" data-t-meta></p>
+      <h3 class="track-subhead">Dịch vụ trong đơn</h3>
+      <ul class="cart-list" data-t-items></ul>
+      <h3 class="track-subhead">Tiến trình xử lý</h3>
+      <ol class="progress" data-t-steps aria-label="Tiến trình xử lý đơn"></ol>
+      <p class="muted">Trạng thái tự động thay đổi theo thời gian (0, 1, 3, 6 phút) để minh họa luồng xử lý. Đây không phải đơn hàng thật.</p>
+    </div>
+  </div>
+</section>
+{{ end }}
+
+{{ define "scripts" }}
+<script src="{{ partial "asset.html" "js/track.js" }}" defer></script>
+{{ end }}

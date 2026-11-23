@@ -1,0 +1,31 @@
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="{{ site.Home.RelPermalink }}" aria-label="FixIT Student, về trang chủ"><img class="brand-mark" src="{{ "images/logo.svg" | relURL }}" alt="" width="36" height="36"><span>FixIT<span class="brand-sub"> Student</span></span></a>
+
+    <nav class="nav" id="site-nav" aria-label="Điều hướng chính">
+      <ul class="nav-list" data-nav-list>
+        {{- $page := . -}}
+        {{- /* Địa chỉ trang chủ có thể là "/" hoặc "/Fixit-update/" (khi web nằm trong thư mục con), nên lấy từ site.Home */ -}}
+        {{- $home := site.Home.RelPermalink -}}
+        {{- range site.Menus.main -}}
+          {{- $active := cond (eq .URL $home) $page.IsHome (hasPrefix $page.RelPermalink .URL) -}}
+          <li><a class="nav-link" href="{{ .URL }}"{{ if $active }} aria-current="page"{{ end }}>{{ .Name }}</a></li>
+        {{- end -}}
+        {{- /* Trên điện thoại, nút tài khoản nằm cuối menu */ -}}
+        <li class="nav-account">{{ partial "account-chip.html" . }}</li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <div class="theme-switch" role="group" aria-label="Giao diện sáng hoặc tối">
+        <button type="button" data-theme-set="light" aria-pressed="true">Sáng</button>
+        <button type="button" data-theme-set="dark" aria-pressed="false">Tối</button>
+      </div>
+      {{ partial "account-chip.html" . }}
+      <a class="btn btn--secondary btn--small cart-btn" href="{{ "cart/" | relURL }}">Giỏ hàng <span data-cart-count>0</span></a>
+      {{- /* play.js đổi nơi tới của nút này theo giỏ hàng: giỏ trống thì tới Dịch vụ, có món thì tới Giỏ hàng */}}
+      <a class="btn btn--primary btn--small header-cta" href="{{ "services/" | relURL }}">Đặt lịch</a>
+      <button class="btn btn--ghost btn--small nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>Danh mục</button>
+    </div>
+  </div>
+</header>

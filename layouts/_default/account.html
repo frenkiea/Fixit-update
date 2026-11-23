@@ -1,0 +1,58 @@
+{{- /* Trang thành viên: thẻ thành viên và các đơn đã đặt của tài khoản đang đăng nhập.
+       Mọi dữ liệu do account.js vẽ ra từ localStorage của trình duyệt (tài khoản mô phỏng). */ -}}
+{{ define "main" }}
+
+<section class="page-hero acc-hero" data-account-page>
+  <div class="container acc-hero-grid">
+    <div class="ph-copy">
+      <p class="eyebrow">Trang thành viên · bản mô phỏng</p>
+      <h1 class="display" data-acc-hello>Trang thành viên</h1>
+      <p class="lead" data-acc-lead>Đăng nhập để đặt lịch, theo dõi tiến trình và xem lại các đơn bạn đã đặt.</p>
+      <div class="hero-actions" data-acc-guest>
+        <button class="btn btn--primary" type="button" data-account-open="login">Đăng nhập</button>
+        <button class="btn btn--secondary" type="button" data-account-open="signup">Đăng ký</button>
+      </div>
+    </div>
+    <div class="stage acc-stage">
+      <div class="mcard" data-mcard data-mcard-tilt>
+        <div class="mcard-top"><img src="{{ "images/logo.svg" | relURL }}" alt="" width="36" height="36"><span>Thẻ thành viên</span><span class="mcard-no" data-mcard-no>FX-0000</span></div>
+        <div class="mcard-mid"><span class="mcard-ava" data-mcard-ava></span><div><p class="mcard-name" data-mcard-name>Tên của bạn</p><p class="mcard-level" data-mcard-since>Thành viên FixIT</p></div></div>
+        <div class="mcard-bot"><span><b data-mcard-orders>0</b> đơn đã đặt</span><span class="mcard-slogan">Fix it fast, built to last</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div data-acc-member hidden>
+
+<section class="section section--tight" aria-labelledby="acc-order-title">
+  <div class="container">
+    <div class="section-head section-head--row">
+      <div>
+        <h2 id="acc-order-title">Đơn đã đặt</h2>
+        <p class="section-lead">Mới nhất ở trên cùng. Bấm "Theo dõi" để xem tiến trình xử lý của từng đơn.</p>
+      </div>
+      <a class="btn btn--secondary" href="{{ "services/" | relURL }}">Đặt thêm dịch vụ</a>
+    </div>
+    <ul class="orders" data-acc-orders data-track-url="{{ "track/" | relURL }}"></ul>
+    <div class="empty-card" data-acc-orders-empty hidden>
+      <span class="empty-badge">0 đơn</span>
+      <h3 class="h2-sm">Bạn chưa đặt lịch lần nào</h3>
+      <p class="muted">Chọn dịch vụ, thêm vào giỏ rồi xác nhận đặt lịch. Đơn sẽ hiện ở đây để bạn theo dõi.</p>
+      <div class="empty-actions"><a class="btn btn--primary" href="{{ "services/" | relURL }}">Xem dịch vụ</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--note">
+  <div class="container">
+    <div class="hero-actions acc-actions">
+      <button class="btn btn--secondary" type="button" data-acc-logout>Đăng xuất</button>
+      <button class="btn btn--ghost" type="button" data-acc-delete>Xóa tài khoản này</button>
+    </div>
+    <p class="muted">Tài khoản và lịch sử đơn chỉ lưu trên trình duyệt này để minh họa cho đồ án. Không có dữ liệu nào được gửi lên máy chủ.</p>
+  </div>
+</section>
+
+</div>
+{{ end }}

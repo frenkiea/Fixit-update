@@ -1,0 +1,38 @@
+<footer class="site-footer on-dark">
+  <div class="container">
+    <p class="footer-slogan">{{ site.Params.slogan }}</p>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <p class="footer-logo"><img class="brand-mark" src="{{ "images/logo.svg" | relURL }}" alt="" width="40" height="40"><span>FixIT Student</span></p>
+        <p class="footer-text">{{ site.Params.description }}</p>
+        <button class="cmdk-hint" type="button" data-cmdk-open>Tìm nhanh <kbd>Ctrl</kbd><kbd>K</kbd></button>
+      </div>
+
+      <nav aria-label="Khám phá dịch vụ">
+        <h2 class="footer-heading">Khám phá dịch vụ</h2>
+        <ul class="footer-list">
+          <li><a href="{{ "services/" | relURL }}">Danh mục dịch vụ IT</a></li>
+          <li><a href="{{ "find-your-fix/" | relURL }}">Chẩn đoán lỗi</a></li>
+          <li><a href="{{ "student-pack/" | relURL }}">Gói sinh viên {{ len (site.GetPage "/student-pack").Params.includes }} trong 1</a></li>
+          <li><a href="{{ "track/" | relURL }}">Tra cứu lịch hẹn và đơn hỗ trợ</a></li>
+          <li><a href="{{ "about/" | relURL }}">Về đội ngũ sinh viên</a></li>
+          <li><a href="{{ "faq/" | relURL }}">Câu hỏi thường gặp</a></li>
+        </ul>
+      </nav>
+
+      <div>
+        <h2 class="footer-heading">Liên hệ</h2>
+        <ul class="footer-list footer-list--plain">
+          <li><a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a></li>
+          <li>{{ site.Params.zalo }}</li>
+          <li>{{ site.Params.hours }}</li>
+          <li>Điểm hẹn: {{ site.Params.meetingPoint }}</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-legal">
+      <p>Sản phẩm học tập ({{ site.Params.course }}). Giỏ hàng, quy trình hẹn gặp và thanh toán chỉ là mô phỏng, không thu tiền và không lưu thông tin nhạy cảm thật.</p>
+    </div>
+  </div>
+</footer>

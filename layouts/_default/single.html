@@ -1,0 +1,8 @@
+{{ define "main" }}
+{{ partial "page-hero.html" (dict "title" .Title "lead" .Params.lead) }}
+<section class="section">
+  <div class="container narrow prose">
+    {{ .Content }}
+  </div>
+</section>
+{{ end }}

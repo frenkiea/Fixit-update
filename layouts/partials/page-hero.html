@@ -1,0 +1,22 @@
+{{- /* Header của trang con (bản 2.0): nền sáng, chữ bên trái, khung tối bên phải chứa hình động.
+       .title, .lead, .eyebrow : phần chữ
+       .no     : số thứ tự của trang trên menu, hiện thành một nhãn nhỏ trước eyebrow (ví dụ "01")
+       .visual : tên hình động bên phải, lấy từ partials/hero-visual/<tên>.html
+       Tiêu đề hiện từng từ (data-split, xử lý trong main.js). Hạt sáng trôi lên nằm trong khung tối. */ -}}
+<section class="page-hero{{ with .visual }} page-hero--split{{ end }}">
+  <div class="container page-hero-inner">
+    <div class="ph-copy">
+      {{- if or .eyebrow .no }}
+      <p class="eyebrow">{{ with .no }}<span class="ph-no">{{ . }}</span>{{ end }}{{ .eyebrow }}</p>
+      {{- end }}
+      <h1 class="display" data-split>{{ .title }}</h1>
+      {{ with .lead }}<p class="lead">{{ . }}</p>{{ end }}
+    </div>
+    {{- with .visual }}
+    <div class="ph-visual stage aurora on-dark" aria-hidden="true">
+      {{ partial "motes.html" (dict "n" 10) }}
+      {{ partial (printf "hero-visual/%s.html" .) $ }}
+    </div>
+    {{- end }}
+  </div>
+</section>

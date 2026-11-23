@@ -1,0 +1,8 @@
+{{- /* Tiêu đề trang (thẻ <title> và og:title): trang chủ kèm khẩu hiệu, trang 404 có tên tiếng Việt, trang khác là "Tên trang · FixIT Student" */ -}}
+{{- if .IsHome -}}
+{{- printf "%s · %s" site.Title site.Params.slogan -}}
+{{- else if eq .Kind "404" -}}
+{{- printf "Không tìm thấy trang · %s" site.Title -}}
+{{- else -}}
+{{- printf "%s · %s" .Title site.Title -}}
+{{- end -}}

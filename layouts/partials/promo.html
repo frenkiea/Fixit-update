@@ -1,0 +1,6 @@
+{{- /* Dải thông báo trên cùng mọi trang: giá Gói sinh viên lấy từ content/student-pack/_index.md,
+       tổng giá mua lẻ cộng từ giá từng dịch vụ trong gói, nên đổi giá ở đó là dải này tự đổi theo */ -}}
+{{- $pack := site.GetPage "/student-pack" -}}
+{{- $sum := 0 -}}
+{{- range $pack.Params.includes }}{{ $sum = add $sum (site.GetPage (printf "/services/%s" .)).Params.price }}{{ end -}}
+<p class="promo"><span>Gói sinh viên: {{ len $pack.Params.includes }} dịch vụ chỉ {{ partial "vnd.html" $pack.Params.price }}, tiết kiệm {{ partial "vnd.html" (sub $sum $pack.Params.price) }} so với mua lẻ.</span> <a href="{{ "student-pack/" | relURL }}">Xem gói</a></p>

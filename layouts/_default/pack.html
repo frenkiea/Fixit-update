@@ -1,0 +1,190 @@
+{{ define "main" }}
+{{ partial "page-hero.html" (dict "title" .Title "lead" .Params.lead "eyebrow" "Gói trọn bộ" "no" "03" "visual" "pack") }}
+{{ $sum := 0 }}
+{{ range .Params.includes }}
+  {{ $s := site.GetPage (printf "/services/%s" .) }}
+  {{ $sum = add $sum $s.Params.price }}
+{{ end }}
+{{ $price := .Params.price }}
+{{ $saved := sub $sum $price }}
+{{ $pct := math.Round (div (mul $saved 100.0) $sum) | int }}
+{{ $pages := slice }}
+{{ range .Params.includes }}{{ $pages = $pages | append (site.GetPage (printf "/services/%s" .)) }}{{ end }}
+
+<section class="section showcase" aria-label="Giá Gói sinh viên">
+  <div class="container showcase-inner">
+    <div class="reveal">
+      <p class="eyebrow">Giá combo</p>
+      {{- /* data-count: main.js cho số này đếm từ 0 lên khi cuộn tới */}}
+      <p class="showcase-price"><span data-count="{{ $price }}" data-format="vnd">{{ partial "vnd.html" $price }}</span></p>
+      <p class="lead">Thay vì {{ partial "vnd.html" $sum }} nếu đặt lẻ từng dịch vụ. Bạn tiết kiệm {{ partial "vnd.html" $saved }} (khoảng {{ math.Round (div (mul $saved 100.0) $sum) | int }}%) với 6 giải pháp thiết yếu.</p>
+      <div class="hero-actions">
+        <button class="btn btn--primary" type="button" data-add-to-cart data-id="student-pack" data-title="{{ .Title }}" data-price="{{ $price }}">Đặt mua {{ .Title }}</button>
+        <button class="btn btn--secondary" type="button" data-open-chat data-chat-question="{{ .Title }} gồm những gì?">Hỏi trợ lý về gói</button>
+      </div>
+    </div>
+    <div class="stage reveal">
+      {{- $found := "" -}}
+      {{- range slice "jpg" "jpeg" "png" "webp" -}}
+        {{- if and (not $found) (fileExists (printf "static/images/student-pack.%s" .)) -}}{{- $found = . -}}{{- end -}}
+      {{- end -}}
+      {{ if $found }}
+        {{ partial "photo.html" (dict "stem" "images/student-pack" "alt" "Gói sinh viên: gói 6 giải pháp thiết yếu cho sinh viên IT" "class" "media--wide media--rounded") }}
+      {{ else }}
+        <div class="pack-collage" aria-hidden="true">
+          {{ range $i, $n := slice 0 1 3 }}
+            {{ $s := index $pages $n }}
+            <figure class="pack-collage-item pack-collage-item--{{ add $i 1 }}"><img src="{{ partial "service-image.html" $s | relURL }}" alt="" loading="lazy" decoding="async"></figure>
+          {{ end }}
+        </div>
+      {{ end }}
+    </div>
+  </div>
+  <div class="container">
+    <dl class="pack-stats reveal">
+      <div class="pack-stat"><dt>dịch vụ thiết yếu</dt><dd>{{ printf "%02d" (len .Params.includes) }}</dd></div>
+      <div class="pack-stat"><dt>tiết kiệm so với đặt lẻ</dt><dd>{{ $pct }}%</dd></div>
+      <div class="pack-stat"><dt>ngày bảo hành mỗi lần sửa</dt><dd>07</dd></div>
+      <div class="pack-stat"><dt>buổi hướng dẫn Git cơ bản</dt><dd>01</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="section section--tint" id="pack-inside" aria-labelledby="inside-title">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">Bên trong gói</p>
+      <h2 id="inside-title">Sáu dịch vụ, một lần đặt</h2>
+      <p class="section-lead">Mỗi dịch vụ bên dưới đã nằm trong gói. Giá lẻ chỉ để bạn so sánh.</p>
+    </div>
+    <div class="pack-grid">
+      {{ range $i, $s := $pages }}
+      <article class="card card--link pack-card reveal">
+        {{ partial "service-figure.html" (dict "page" $s "wide" false) }}
+        <p class="card-meta"><span class="pack-card-no">{{ printf "%02d" (add $i 1) }}</span> <span class="tag">Đã bao gồm</span> <span>{{ $s.Params.duration }}</span></p>
+        <h3 class="card-title"><a class="card-link" href="{{ $s.RelPermalink }}">{{ $s.Title }}</a></h3>
+        <p class="card-text">{{ $s.Params.summary }}</p>
+        <p class="card-price">Giá lẻ {{ partial "vnd.html" $s.Params.price }}</p>
+      </article>
+      {{ end }}
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="groups-title">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">Gói giúp bạn làm gì</p>
+      <h2 id="groups-title">Hai việc chính trong kỳ đồ án</h2>
+    </div>
+    <div class="pack-row split-even">
+      <div class="stage reveal"><div class="pack-duo">
+        {{ range $i, $n := slice 0 1 2 }}{{ $s := index $pages $n }}
+        <figure class="pack-duo-item pack-duo-item--{{ add $i 1 }}"><img src="{{ partial "service-image.html" $s | relURL }}" alt="" loading="lazy" decoding="async"></figure>
+        {{ end }}
+      </div></div>
+      <div class="reveal">
+        <h3 class="display-sm">Chuẩn bị nơi viết code</h3>
+        <p class="section-lead">VS Code, Python và C/C++ được cài, cấu hình và chạy thử chương trình đầu tiên ngay trên máy của bạn, để bắt đầu làm đồ án mà không mất buổi nào vì lỗi cài đặt.</p>
+        <ul class="check-list">
+          {{ range $n := slice 0 1 2 }}{{ $s := index $pages $n }}<li><a class="text-link" href="{{ $s.RelPermalink }}">{{ $s.Title }}</a></li>{{ end }}
+        </ul>
+      </div>
+    </div>
+    <div class="pack-row pack-row--rev split-even">
+      <div class="stage stage--cool reveal"><div class="pack-duo">
+        {{ range $i, $n := slice 3 4 5 }}{{ $s := index $pages $n }}
+        <figure class="pack-duo-item pack-duo-item--{{ add $i 1 }}"><img src="{{ partial "service-image.html" $s | relURL }}" alt="" loading="lazy" decoding="async"></figure>
+        {{ end }}
+      </div></div>
+      <div class="reveal">
+        <h3 class="display-sm">Giữ code và dữ liệu an toàn</h3>
+        <p class="section-lead">Git & GitHub để nộp bài và làm việc nhóm, Kiểm tra sức khỏe laptop để biết máy còn khỏe không, và Sao lưu dữ liệu để bài tập luôn có thêm một bản sao.</p>
+        <ul class="check-list">
+          {{ range $n := slice 3 4 5 }}{{ $s := index $pages $n }}<li><a class="text-link" href="{{ $s.RelPermalink }}">{{ $s.Title }}</a></li>{{ end }}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tint" aria-labelledby="steps-title">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">Nhận gói</p>
+      <h2 id="steps-title">Ba bước để nhận gói</h2>
+    </div>
+    <ol class="values">
+      <li class="value reveal"><h3>Đặt gói</h3><p>Thêm Gói sinh viên vào giỏ hàng và xác nhận đơn. Giỏ hàng và thanh toán trên web chỉ là mô phỏng.</p></li>
+      <li class="value reveal"><h3>Hẹn gặp</h3><p>Chọn khung giờ và gặp trực tiếp tại CS1 hoặc CS2, hẹn trước qua Zalo.</p></li>
+      <li class="value reveal"><h3>Nhận máy đã setup</h3><p>Sáu dịch vụ được làm trong kỳ, kèm bảo hành 7 ngày cho mỗi lần sửa.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="container split">
+    <div class="split-main">
+      <h2 class="h2-sm">So sánh với đặt lẻ</h2>
+      <div class="table-wrap">
+        <table class="table">
+          <caption class="sr-only">Giá từng dịch vụ trong Gói sinh viên so với giá gói</caption>
+          <thead>
+            <tr><th scope="col">Dịch vụ</th><th scope="col" class="num">Giá lẻ</th></tr>
+          </thead>
+          <tbody>
+            {{ range .Params.includes }}
+              {{ $s := site.GetPage (printf "/services/%s" .) }}
+              <tr>
+                <th scope="row"><a class="text-link" href="{{ $s.RelPermalink }}">{{ $s.Title }}</a></th>
+                <td class="num">{{ partial "vnd.html" $s.Params.price }}</td>
+              </tr>
+            {{ end }}
+          </tbody>
+          <tfoot>
+            <tr><th scope="row">Tổng nếu đặt lẻ</th><td class="num">{{ partial "vnd.html" $sum }}</td></tr>
+            <tr class="table-total"><th scope="row">Giá Gói sinh viên</th><td class="num">{{ partial "vnd.html" $price }}</td></tr>
+          </tfoot>
+        </table>
+      </div>
+
+      <h2 class="h2-sm">Cam kết đi kèm</h2>
+      <ul class="check-list">
+        {{ range .Params.conditions }}<li>{{ . }}</li>{{ end }}
+      </ul>
+
+      <div class="prose">{{ .Content }}</div>
+    </div>
+
+    <aside class="split-side" aria-label="Đặt Gói sinh viên">
+      <div class="panel">
+        <p class="panel-label">Giá gói</p>
+        <p class="panel-price">{{ partial "vnd.html" $price }}</p>
+        <p class="panel-value">Tiết kiệm {{ partial "vnd.html" $saved }} so với đặt lẻ ({{ partial "vnd.html" $sum }}).</p>
+        <div class="panel-actions">
+          <button class="btn btn--primary btn--block" type="button" data-add-to-cart data-id="student-pack" data-title="Gói sinh viên" data-price="{{ $price }}">Đặt mua Gói sinh viên ({{ div $price 1000 }}k)</button>
+          <button class="btn btn--secondary btn--block" type="button" data-open-chat data-chat-question="Gói sinh viên gồm những gì?">Hỏi trợ lý về gói</button>
+        </div>
+        <p class="panel-foot"><a class="text-link" href="{{ "cart/" | relURL }}">Xem giỏ hàng</a></p>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="band band--dark aurora on-dark" aria-labelledby="pack-cta-title">
+  <div class="container band-inner">
+    <div class="reveal">
+      <p class="eyebrow">Gói sinh viên</p>
+      <h2 class="display-sm" id="pack-cta-title">Một gói cho cả kỳ đồ án</h2>
+      <p class="lead">{{ partial "vnd.html" $price }} cho sáu dịch vụ thiết yếu, tiết kiệm {{ partial "vnd.html" $saved }} so với đặt lẻ.</p>
+      <div class="pack-cta-actions">
+        <button class="btn btn--primary" type="button" data-add-to-cart data-id="student-pack" data-title="Gói sinh viên" data-price="{{ $price }}">Đặt mua Gói sinh viên</button>
+        <button class="btn btn--secondary" type="button" data-open-chat data-chat-question="Gói sinh viên gồm những gì?">Hỏi trợ lý về gói</button>
+      </div>
+    </div>
+    <div class="pack-strip reveal" aria-hidden="true">
+      {{ range $pages }}<figure class="pack-strip-item"><img src="{{ partial "service-image.html" . | relURL }}" alt="" loading="lazy" decoding="async"></figure>{{ end }}
+    </div>
+  </div>
+</section>
+{{ end }}

@@ -1,0 +1,164 @@
+{{ define "main" }}
+{{ partial "page-hero.html" (dict "title" .Title "lead" .Params.lead "eyebrow" "Bản mô phỏng" "visual" "ticket") }}
+
+<section class="section section--tight">
+  <div class="container">
+    <aside class="notice" aria-label="Lưu ý về bản mô phỏng">
+      <p class="notice-title">Đây là bản mô phỏng</p>
+      <p>Đồ án học tập: mã QR bên dưới không phải mã thanh toán thật, không có tiền nào được chuyển và không có đơn hàng thật nào được tạo.</p>
+    </aside>
+
+    <ol class="flow" aria-label="Quy trình đặt lịch">
+      <li class="is-current" data-flow="1"><span>1</span> Chọn dịch vụ</li>
+      <li data-flow="2"><span>2</span> Đặt lịch và xác nhận</li>
+      <li data-flow="3"><span>3</span> Nhận vé hẹn và theo dõi</li>
+    </ol>
+
+    <div class="split" data-cart-app>
+      <div class="split-main">
+        <div class="empty-card" data-cart-empty hidden>
+          <span class="empty-badge">Giỏ hàng · 0 mục</span>
+          <h2 class="h2-sm">Chưa có dịch vụ nào trong giỏ</h2>
+          <p class="muted">Chọn các dịch vụ lẻ bạn cần hỗ trợ hoặc tham khảo Gói sinh viên trọn bộ tiết kiệm dành cho sinh viên.</p>
+          <div class="empty-actions">
+            <a class="btn btn--primary" href="{{ "services/" | relURL }}">Khám phá dịch vụ</a>
+            <a class="btn btn--secondary" href="{{ "student-pack/" | relURL }}">Xem Gói sinh viên</a>
+          </div>
+        </div>
+
+        <div data-cart-filled hidden>
+          <div class="cart-box">
+            <h2 class="h2-sm cart-box-title">Dịch vụ đã chọn</h2>
+            <ul class="cart-list" data-cart-list></ul>
+          </div>
+
+          <div class="cart-box cart-box--form">
+            <h2 class="h2-sm cart-box-title">Thông tin hẹn lịch</h2>
+            <div class="gate" data-gate="[data-cart-form]" hidden>
+              <p class="gate-k">Cần tài khoản</p>
+              <h3 class="gate-h">Đăng nhập để đặt lịch</h3>
+              <p class="gate-t">Bạn vẫn xem dịch vụ và thêm vào giỏ thoải mái. Riêng bước đặt lịch cần tài khoản, để FixIT lưu vé hẹn và lịch sử đơn cho riêng bạn.</p>
+              <div class="gate-actions">
+                <button class="btn btn--primary" type="button" data-account-open="login">Đăng nhập</button>
+                <button class="btn btn--secondary" type="button" data-account-open="signup">Đăng ký</button>
+              </div>
+            </div>
+            <form class="form" data-cart-form novalidate>
+              <div class="form-row">
+                <div class="field">
+                  <label for="o-name">Họ và tên</label>
+                  <input class="input" id="o-name" name="name" type="text" placeholder="Nguyễn Văn A" autocomplete="name" required aria-describedby="o-name-err">
+                  <p class="field-error" id="o-name-err" hidden></p>
+                </div>
+                <div class="field">
+                  <label for="o-contact">Số Zalo hoặc email</label>
+                  <input class="input" id="o-contact" name="contact" type="text" placeholder="0901234567 hoặc email@..." autocomplete="off" required aria-describedby="o-contact-err">
+                  <p class="field-error" id="o-contact-err" hidden></p>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="field">
+                  <label for="o-slot">Khung giờ mong muốn</label>
+                  <select class="input" id="o-slot" name="slot" required aria-describedby="o-slot-err">
+                    <option value="">Chọn khung giờ</option>
+                    <option>Thứ 2 – Thứ 6, 17:00 – 19:00</option>
+                    <option>Thứ 2 – Thứ 6, 19:00 – 21:00</option>
+                    <option>Thứ 7, 08:00 – 10:00</option>
+                    <option>Thứ 7, 10:00 – 12:00</option>
+                  </select>
+                  <p class="field-error" id="o-slot-err" hidden></p>
+                </div>
+                <div class="field">
+                  <label for="o-pay">Phương thức thanh toán (mô phỏng)</label>
+                  <select class="input" id="o-pay" name="pay">
+                    <option value="cash">Tiền mặt khi nhận máy</option>
+                    <option value="qr">Chuyển khoản QR</option>
+                    <option value="momo">MoMo</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field">
+                <label for="o-note">Ghi chú tình trạng máy (không bắt buộc)</label>
+                <textarea class="input" id="o-note" name="note" rows="3" placeholder="Ví dụ: Máy Dell Win 11 bị lỗi pip install..."></textarea>
+              </div>
+              <div class="field">
+                <label for="o-coupon">Mã giảm giá (không bắt buộc)</label>
+                <div class="inline-field">
+                  <input class="input" id="o-coupon" name="coupon" type="text" autocomplete="off" placeholder="Nhập FIXIT10 hoặc STUDENT15" aria-describedby="o-coupon-msg">
+                  <button class="btn btn--secondary" type="button" data-apply-coupon>Áp dụng</button>
+                </div>
+                <div class="coupon-chips" role="group" aria-label="Mã giảm giá mẫu">
+                  <span class="coupon-chips-label">Thử mã mẫu:</span>
+                  <button class="chip chip--sm" type="button" data-coupon-pick="FIXIT10">FIXIT10 · -10%</button>
+                  <button class="chip chip--sm" type="button" data-coupon-pick="STUDENT15">STUDENT15 · -15%</button>
+                </div>
+                <p class="field-hint" id="o-coupon-msg" data-coupon-msg></p>
+              </div>
+              <button class="btn btn--primary" type="submit" data-submit-label>Xác nhận đặt lịch</button>
+            </form>
+          </div>
+        </div>
+
+        <div class="cart-box" data-cart-pay hidden>
+          <h2 class="h2-sm cart-box-title">Quét mã để thanh toán (mô phỏng)</h2>
+          <div class="qr-box">
+            <img class="qr-img" alt="" width="220" height="220" data-qr-img>
+            <div>
+              <p class="panel-label">Mã đơn hẹn</p>
+              <p class="panel-price" data-order-code></p>
+              <p class="panel-label">Số tiền tạm tính</p>
+              <p class="panel-value" data-order-amount></p>
+              <p class="muted">Mã QR này chỉ chứa chuỗi văn bản minh họa học tập, không dùng được với ứng dụng ngân hàng thật.</p>
+            </div>
+          </div>
+          <div class="hero-actions">
+            <button class="btn btn--primary" type="button" data-confirm-pay>Tôi đã thanh toán (mô phỏng)</button>
+            <button class="btn btn--secondary" type="button" data-cancel-pay>Quay lại giỏ hàng</button>
+          </div>
+        </div>
+
+        <div class="ticket-card" data-cart-done hidden>
+          <div class="ticket-head">
+            <span>Vé hẹn FixIT Student · Mô phỏng</span>
+            <span class="ticket-status">Đã ghi nhận</span>
+          </div>
+          <div class="ticket-body">
+            <h2 class="ticket-title">Đặt lịch hẹn thành công</h2>
+            <p class="muted">Lưu lại mã vé hẹn bên dưới để tra cứu tiến trình xử lý. Đơn cũng nằm trong trang thành viên của bạn.</p>
+            <div class="ticket-code-row">
+              <div>
+                <span class="panel-label">Mã vé hẹn của bạn</span>
+                <strong class="ticket-code" data-done-code></strong>
+              </div>
+              <button class="btn btn--secondary btn--small" type="button" data-copy-code>Sao chép mã</button>
+            </div>
+            <dl class="ticket-meta">
+              <div><dt>Khung giờ hẹn</dt><dd data-done-slot>—</dd></div>
+              <div><dt>Tổng thanh toán</dt><dd data-done-total>—</dd></div>
+            </dl>
+            <div class="ticket-actions">
+              <a class="btn btn--primary" data-track-link href="{{ "track/" | relURL }}">Theo dõi tiến trình đơn</a>
+              <a class="btn btn--secondary" href="{{ "account/" | relURL }}">Xem các đơn đã đặt</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="split-side" aria-label="Tóm tắt đơn" data-cart-summary hidden>
+        <div class="panel summary-panel">
+          <p class="summary-heading">Tóm tắt đơn hẹn</p>
+          <div class="summary-row"><span>Số dịch vụ</span><strong data-sum-count>0</strong></div>
+          <div class="summary-row" data-discount-row hidden><span>Giảm giá</span><strong data-sum-discount hidden></strong></div>
+          <div class="summary-total"><span>Tổng cộng</span><strong class="panel-price" data-sum-total>0đ</strong></div>
+          <p class="muted">Chỉ thanh toán sau khi kiểm tra máy ổn định. Bảo hành sửa lại miễn phí 7 ngày.</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+{{ end }}
+
+{{ define "scripts" }}
+<script src="{{ partial "asset.html" "js/qrcode.js" }}" defer></script>
+<script src="{{ partial "asset.html" "js/cart.js" }}" defer></script>
+{{ end }}

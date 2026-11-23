@@ -1,0 +1,69 @@
+{{ define "main" }}
+{{ partial "page-hero.html" (dict "title" .Title "lead" .Params.lead "eyebrow" "Bảng giá trọn gói" "no" "01" "visual" "services") }}
+{{ $services := .Pages.ByWeight }}
+{{ $pack := site.GetPage "/student-pack" }}
+{{ $sum := 0 }}
+{{ range $pack.Params.includes }}{{ $s := site.GetPage (printf "/services/%s" .) }}{{ $sum = add $sum $s.Params.price }}{{ end }}
+
+<section class="section section--tight">
+  <div class="container">
+    <div class="filters reveal" data-svc-filters>
+      <div class="chips" role="group" aria-label="Lọc theo nhóm dịch vụ">
+        <button class="chip is-active" type="button" data-chip="all" aria-pressed="true">Tất cả ({{ len $services }})</button>
+        <button class="chip" type="button" data-chip="software" aria-pressed="false">Phần mềm</button>
+        <button class="chip" type="button" data-chip="dev" aria-pressed="false">Lập trình &amp; Môi trường</button>
+        <button class="chip" type="button" data-chip="hardware" aria-pressed="false">Phần cứng &amp; Máy tính</button>
+      </div>
+      <div class="filter-row">
+        <div class="field">
+          <label for="f-price">Khoảng giá</label>
+          <select class="input" id="f-price" data-f-price>
+            <option value="all">Tất cả mức giá</option>
+            <option value="low">Dưới 30.000đ</option>
+            <option value="mid">30.000 – 59.999đ</option>
+            <option value="high">Từ 60.000đ trở lên</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-sort">Sắp xếp</label>
+          <select class="input" id="f-sort" data-f-sort>
+            <option value="default">Mặc định</option>
+            <option value="asc">Giá tăng dần</option>
+            <option value="desc">Giá giảm dần</option>
+          </select>
+        </div>
+        <p class="filter-count" aria-live="polite">Hiển thị <span data-f-shown>{{ len $services }}</span>/{{ len $services }} dịch vụ</p>
+      </div>
+    </div>
+
+    <div class="grid-cards" data-svc-grid>
+      {{ range $services }}{{ partial "service-card.html" . }}{{ end }}
+      {{- /* Ô cuối lưới: mời sang trang Chẩn đoán lỗi cho ai chưa biết chọn dịch vụ nào */}}
+      <article class="tile-cta aurora on-dark reveal">
+        <div>
+          <p class="eyebrow">Chẩn đoán lỗi</p>
+          <h3>{{ (site.GetPage "/find-your-fix").Params.lead }}</h3>
+        </div>
+        <a class="btn btn--on-dark" href="{{ "find-your-fix/" | relURL }}">Chẩn đoán lỗi ngay</a>
+      </article>
+    </div>
+    <p class="muted" data-f-empty hidden>Không có dịch vụ nào khớp bộ lọc. Hãy thử bỏ bớt bộ lọc hoặc dùng <a class="text-link" href="{{ "find-your-fix/" | relURL }}">Chẩn đoán lỗi</a>.</p>
+    <p class="muted note-line">Giá là giá trọn gói dành cho sinh viên, kèm bảo hành sửa lại miễn phí 7 ngày.</p>
+  </div>
+</section>
+
+<section class="band band--accent aurora on-dark">
+  <div class="container band-inner">
+    <div class="reveal">
+      <p class="eyebrow">Gói sinh viên</p>
+      <h2 class="display-sm">6 dịch vụ trong một gói</h2>
+    </div>
+    <div class="reveal">
+      <p class="lead">VS Code, Python, C/C++, Git, dọn dẹp Windows và sao lưu dữ liệu.</p>
+      <p class="pack-price"><span class="pack-price-now">{{ partial "vnd.html" $pack.Params.price }}</span> <span class="pack-price-was">{{ partial "vnd.html" $sum }}</span></p>
+      <p class="muted-on-dark">Tiết kiệm {{ partial "vnd.html" (sub $sum $pack.Params.price) }} so với mua lẻ.</p>
+      <a class="btn btn--on-dark" href="{{ "student-pack/" | relURL }}">Xem Gói sinh viên</a>
+    </div>
+  </div>
+</section>
+{{ end }}

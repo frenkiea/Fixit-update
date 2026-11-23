@@ -1,0 +1,223 @@
+{{ define "main" }}
+{{ $services := (site.GetPage "/services").Pages.ByWeight }}
+{{ $cheapest := index (sort $services "Params.price") 0 }}
+{{ $py := site.GetPage "/services/python-setup" }}
+{{ $pack := site.GetPage "/student-pack" }}
+{{ $t := site.Data.team }}
+{{ $sum := 0 }}
+{{ range $pack.Params.includes }}{{ $s := site.GetPage (printf "/services/%s" .) }}{{ $sum = add $sum $s.Params.price }}{{ end }}
+{{ $saved := sub $sum $pack.Params.price }}
+    
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="container hero-grid">
+    <div class="hero-inner">
+      <p class="eyebrow" data-hello>Dịch vụ công nghệ dành cho sinh viên</p>
+      <h1 class="slogan" id="hero-title" aria-label="{{ site.Params.slogan }}">
+        {{- /* Khẩu hiệu tách thành từng chữ để chạy hiệu ứng; "fast" và "last" được tô màu */ -}}
+        {{- range $i, $w := split site.Params.slogan " " -}}
+          {{- $clean := strings.TrimSuffix "," $w -}}
+          <span class="sw{{ if in (slice "fast" "last") $clean }} hl{{ end }}" style="--i:{{ $i }}" aria-hidden="true">{{ $clean }}</span>{{ if strings.HasSuffix $w "," }}<span class="sw cm" style="--i:{{ $i }}" aria-hidden="true">,</span><br>{{ else }} {{ end }}
+        {{- end -}}
+      </h1>
+      <p class="lead">Cài đặt, sửa lỗi và tư vấn công nghệ cho sinh viên. Giá từ {{ partial "vnd.html" $cheapest.Params.price }}, hẹn gặp trực tiếp tại CS1 hoặc CS2.</p>
+      <div class="hero-actions">
+        <a class="btn btn--primary" href="{{ "find-your-fix/" | relURL }}">Chẩn đoán lỗi ngay</a>
+        <a class="btn btn--secondary" href="{{ "services/" | relURL }}">Xem {{ len $services }} dịch vụ</a>
+      </div>
+      <ul class="badges" aria-label="Cam kết">
+        <li tabindex="0" aria-describedby="tip-fast">Xử lý trong ngày<span class="tip" id="tip-fast" role="tooltip"><strong>Xử lý trong ngày</strong>Xử lý nhanh gọn trong thời gian không quá 1 tiếng.</span></li>
+        <li tabindex="0" aria-describedby="tip-warranty">Bảo hành 7 ngày<span class="tip" id="tip-warranty" role="tooltip"><strong>Bảo hành 7 ngày</strong>Khách hàng được bảo hành dịch vụ trong vòng 7 ngày kể từ ngày sử dụng dịch vụ. Nếu lỗi phát sinh từ phía khách hàng, FixIT xin phép thu một khoản phí nhỏ cho quá trình sửa chữa. Các lỗi từ phía FixIT được bảo hành hoàn toàn miễn phí.</span></li>
+        <li tabindex="0" aria-describedby="tip-price">Giá sinh viên<span class="tip" id="tip-price" role="tooltip"><strong>Giá sinh viên</strong>Mức giá dành riêng cho sinh viên, từ {{ partial "vnd.html" $cheapest.Params.price }} mỗi dịch vụ, báo rõ trước khi làm.</span></li>
+      </ul>
+    </div>
+
+    <div class="hero-visual">
+      <div class="stage aurora on-dark hero-stage">
+        {{ partial "motes.html" (dict "n" 14) }}
+
+        <div class="term" aria-hidden="true">
+          <div class="term-bar"><span></span><span></span><span></span></div><div class="term-body" data-term>
+            <div class="tl" data-delay="700"><span class="t-dim">$</span> <span class="tc">python main.py</span></div>
+            <div class="tl t-err" data-delay="350">Traceback (most recent call last):</div>
+            <div class="tl t-err" data-delay="120">  File "main.py", line 1, in &lt;module&gt;</div>
+            <div class="tl t-err" data-delay="120">ModuleNotFoundError: No module named 'numpy'</div>
+            <div class="tl" data-delay="600"></div>
+            <div class="tl" data-delay="200"><span class="t-dim">$</span> <span class="tc">fixit --setup python</span></div>
+            <div class="tl t-ok" data-delay="700">Tạo virtual environment... xong</div>
+            <div class="tl t-ok" data-delay="700">Cài thư viện cần thiết... xong</div>
+            <div class="tl t-ok t-done" data-delay="700">Chạy thử chương trình... thành công</div>
+            <div class="tl" data-delay="500"><span class="t-dim">$</span> </div>
+          </div>
+        </div>
+      </div><div class="hero-float hero-float--svc" aria-hidden="true">
+        <span class="hero-float-k">Dịch vụ phù hợp</span>
+        <span class="hero-float-v">{{ $py.Title }}</span>
+        <span class="hero-float-m">{{ partial "vnd.html" $py.Params.price }} · {{ $py.Params.duration }}</span>
+      </div>
+      <div class="hero-float hero-float--ok" aria-hidden="true">
+        <span class="hero-float-k">Bảo hành</span>
+        <span class="hero-float-v">7 ngày</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="stats" aria-label="FixIT Student trong vài con số">
+  <div class="container">
+    <dl class="stat-grid">
+      <div class="stat reveal"><dt>dịch vụ, giá trọn gói</dt><dd><span data-count="{{ len $services }}">{{ len $services }}</span></dd></div>
+      <div class="stat reveal"><dt>giá từ, báo rõ trước khi làm</dt><dd><span data-count="{{ $cheapest.Params.price }}" data-format="vnd">{{ partial "vnd.html" $cheapest.Params.price }}</span></dd></div>
+      <div class="stat reveal"><dt>bảo hành sửa lại miễn phí</dt><dd><span data-count="7">7</span> ngày</dd></div>
+      <div class="stat reveal"><dt>điểm hẹn trực tiếp: CS1 và CS2</dt><dd><span data-count="2">2</span> cơ sở</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="section section--tint" id="our-story" aria-labelledby="story-title">
+  <div class="container ab-story">
+    <div class="reveal">
+      <p class="ab-label">Đi từ một điều quen thuộc</p>
+      <h2 class="display-sm story-title" id="story-title">Từng loay hoay<br>Giờ cùng nhau gỡ rối</h2>
+      <div class="prose">
+        <p>{{ index $t.story.paragraphs 0 }}</p><p>FixIT Student ra đời từ trải nghiệm đó: một nơi để sinh viên nhờ bạn cùng trường xử lý nhanh những lỗi công nghệ quen thuộc.</p>
+      </div>
+      <p><a class="text-link" href="{{ "about/" | relURL }}">Gặp đội ngũ FixIT ↗</a></p>
+    </div>
+    <aside class="ab-spirit panel panel--tone aurora on-dark reveal" aria-label="Tinh thần FixIT">
+      <p class="ab-spirit-label">Tinh thần FixIT</p>
+      <p class="ab-spirit-big">Ít thời gian loay hoay hơn<br>Nhiều thời gian cho điều bạn thích</p>
+      <div class="ab-spirit-foot">
+        <img src="{{ "images/logo.svg" | relURL }}" alt="" width="44" height="44" decoding="async">
+        <p><span>Hiểu lỗi</span><span>Hiểu bạn</span><span>Sửa đúng</span></p>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="prob-title">
+  <div class="container duo">
+    <div class="section-head reveal">
+      <h2 id="prob-title">Những rắc rối sinh viên hay gặp</h2>
+      {{ partial "hero-visual/pain.html" . }}
+    </div>
+    <ul class="pains">
+      <li class="pain reveal"><h3>Mất thời gian cài môi trường</h3><p>Cài Python, C/C++ hay Git mất hàng giờ, trong khi deadline đang đến gần.</p></li>
+      <li class="pain reveal"><h3>Khó tra cứu tên lỗi</h3><p>Không biết lỗi tên gì thì khó tìm được cách sửa đúng.</p></li>
+      <li class="pain reveal"><h3>Chi phí tiệm ngoài cao</h3><p>Giá ngoài tiệm thường vượt quá túi tiền sinh viên cho một việc nhỏ.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section section--tint" aria-labelledby="adv-title">
+  <div class="container feature">
+    <div class="feature-copy">
+      <div class="section-head reveal">
+        <h2 id="adv-title">Vì sao chọn FixIT</h2>
+      </div>
+      <ul class="benefits">
+        <li class="benefit reveal"><span class="benefit-no">01</span><h3>Trực tiếp</h3><p>Hẹn gặp tại CS1 hoặc CS2, bạn quan sát toàn bộ quá trình xử lý máy.</p></li>
+        <li class="benefit reveal"><span class="benefit-no">02</span><h3>Minh bạch</h3><p>Báo giá rõ ràng ngay từ đầu, không phát sinh chi phí ẩn.</p></li>
+        <li class="benefit reveal"><span class="benefit-no">03</span><h3>An tâm</h3><p>Bảo hành sửa lại miễn phí 7 ngày sau mỗi lần xử lý.</p></li>
+      </ul>
+    </div>
+    <div class="feature-media reveal" aria-hidden="true">
+      <div class="stage">{{ partial "hero-visual/why.html" . }}
+</div>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="steps-title">
+  <div class="container feature feature--rev">
+    <div class="feature-copy">
+      <div class="section-head reveal">
+        <h2 id="steps-title">Quy trình 4 bước</h2>
+        <p class="section-lead">Chỉ thanh toán khi máy chạy ổn.</p>
+      </div>
+      <ol class="steps steps--4">
+        <li class="reveal"><h3>Mô tả vấn đề</h3><p>Cho FixIT biết bạn đang gặp lỗi gì, càng cụ thể càng tốt.</p></li>
+        <li class="reveal"><h3>Dùng Chẩn đoán lỗi</h3><p>Chọn triệu chứng, công cụ gợi ý đúng dịch vụ cho bạn.</p></li>
+        <li class="reveal"><h3>Gặp kỹ thuật viên</h3><p>Hẹn gặp tại CS1 hoặc CS2 và xử lý ngay trước mặt bạn.</p></li>
+        <li class="reveal"><h3>Nghiệm thu và bảo hành</h3><p>Kiểm tra máy ổn mới thanh toán, được bảo hành 7 ngày.</p></li>
+      </ol>
+      <p class="feature-cta reveal"><a class="btn btn--primary" href="{{ "find-your-fix/" | relURL }}">Chẩn đoán lỗi ngay</a></p>
+    </div>
+    <div class="feature-media reveal" aria-hidden="true">
+      <div class="stage stage--cool">{{ partial "hero-visual/fix.html" . }}
+</div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tint" aria-labelledby="services-title">
+  <div class="container">
+    <div class="section-head section-head--row reveal">
+      <div>
+        <h2 id="services-title">{{ len $services }} dịch vụ</h2>
+        <p class="section-lead">Giá trọn gói từ {{ partial "vnd.html" $cheapest.Params.price }}. Bấm vào từng dịch vụ để xem chi tiết.</p>
+      </div>
+      <a class="btn btn--secondary" href="{{ "services/" | relURL }}">Xem tất cả {{ len $services }} dịch vụ</a>
+    </div>
+    <div class="grid-cards">
+      {{ range $services }}{{ partial "service-card.html" . }}{{ end }}
+      <article class="tile-cta aurora on-dark reveal">
+        <div>
+          <p class="eyebrow">Chẩn đoán lỗi</p>
+          <h3>{{ (site.GetPage "/find-your-fix").Params.lead }}</h3>
+        </div>
+        <a class="btn btn--on-dark" href="{{ "find-your-fix/" | relURL }}">Chẩn đoán lỗi ngay</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band band--dark aurora on-dark" aria-labelledby="pack-title">
+  <div class="container band-inner">
+    <div class="reveal">
+      <p class="eyebrow">Gói sinh viên</p>
+      <h2 class="display-sm" id="pack-title">{{ len $pack.Params.includes }} giải pháp trong một gói.</h2>
+      <p class="lead">VS Code, Python, C/C++, Git &amp; GitHub, dọn dẹp tăng tốc Windows và sao lưu dữ liệu, kèm một buổi hướng dẫn Git cơ bản.</p>
+      <p class="pack-price"><span class="pack-price-now" data-count="{{ $pack.Params.price }}" data-format="vnd">{{ partial "vnd.html" $pack.Params.price }}</span> <span class="pack-price-was">{{ partial "vnd.html" $sum }}</span></p>
+      <p class="muted-on-dark">Tiết kiệm {{ partial "vnd.html" $saved }} ({{ math.Round (div (mul $saved 100.0) $sum) | int }}%) so với mua lẻ.</p>
+      <a class="btn btn--on-dark" href="{{ "student-pack/" | relURL }}">Xem Gói sinh viên</a>
+    </div>
+    <div class="band-media reveal" aria-hidden="true">
+      {{ partial "hero-visual/pack.html" . }}
+
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="faq-title">
+  <div class="container duo">
+    <div class="section-head reveal">
+      <h2 id="faq-title">Câu hỏi thường gặp</h2>
+      <p class="section-lead">Quy trình xử lý, chi phí và chính sách bảo hành. Không thấy câu trả lời, hãy hỏi trợ lý ở góc màn hình.</p>
+      <p class="section-more"><a class="text-link" href="{{ "faq/" | relURL }}">Xem tất cả câu hỏi</a></p>
+    </div>
+    
+    <div class="faq-list reveal">
+      {{- /* Bốn câu hỏi đầu tiên của nhóm đầu trong data/faq.yaml */}}
+      {{ range first 4 (index site.Data.faq.groups 0).items }}
+      <details class="faq-item">
+        <summary>{{ .q }}</summary>
+        <div class="faq-body"><p>{{ partial "fill.html" .a }}</p></div>
+      </details>
+      {{ end }}
+    </div>
+  </div>
+</section>
+
+<section class="band band--accent band--center aurora on-dark" aria-labelledby="cta-title">
+  <div class="container band-inner">
+    <div class="reveal">
+      <h2 class="display" id="cta-title">Gặp lỗi? Nhắn FixIT.</h2>
+    </div>
+    <div class="reveal">
+      <p class="lead">Gửi ảnh lỗi để nhận chẩn đoán sơ bộ, hoặc đặt lịch gặp trực tiếp tại trường.</p>
+      <a class="btn btn--on-dark" href="{{ "contact/" | relURL }}">Liên hệ ngay</a>
+    </div>
+  </div>
+</section>
+{{ end }}

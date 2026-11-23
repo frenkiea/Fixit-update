@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ partial "page-title.html" . }}</title>
+  {{ partial "share.html" . }}
+  {{- /* Mô tả trang: trang chủ dùng câu chia sẻ (có giá và địa điểm), trang khác dùng mô tả riêng hoặc mô tả chung của site */}}
+  <meta name="description" content="{{ if .IsHome }}{{ site.Params.shareDescription }}{{ else }}{{ .Description | default site.Params.description }}{{ end }}">
+  <link rel="icon" type="image/svg+xml" href="{{ "images/logo.svg" | relURL }}">
+  <link rel="apple-touch-icon" href="{{ "images/logo-180.png" | relURL }}">
+  <link rel="canonical" href="{{ .Permalink }}">
+  <link rel="stylesheet" href="{{ partial "asset.html" "css/main.css" }}">
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      /* Giao diện Sáng/Tối đã chọn: đọc từ localStorage, nếu bị chặn thì đọc từ window.name
+         (main.js lưu ở cả hai nơi), nếu chưa chọn thì theo cài đặt của máy */
+      var s = null;
+      try { s = window.localStorage.getItem('fixit_theme'); } catch (e) { /* bị chặn */ }
+      if (s !== 'dark' && s !== 'light') {
+        try {
+          var n = window.name || '';
+          if (n.indexOf('fixit:') === 0) s = JSON.parse(n.slice(6)).fixit_theme;
+        } catch (e) { /* bỏ qua */ }
+      }
+      var t = (s === 'dark' || s === 'light') ? s
+        : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', t);
+      document.documentElement.style.setProperty('--aurora-t', ((Date.now() / 1000) % 1440).toFixed(2));
+    })();
+  </script>
+</head>
+{{- $tone := .Params.tone -}}
+{{- if not $tone }}{{ with .CurrentSection }}{{ $tone = .Params.tone }}{{ end }}{{ end -}}
+{{- with .Params.group }}{{ if eq . "software" }}{{ $tone = "purple" }}{{ else if eq . "dev" }}{{ $tone = "blue" }}{{ else }}{{ $tone = "mix" }}{{ end }}{{ end -}}
+<body data-tone="{{ $tone | default "dark" }}">
+  <a class="skip-link" href="#main">Bỏ qua đến nội dung chính</a>
+  {{ partial "promo.html" . }}
+  {{ partial "header.html" . }}
+  <main id="main" tabindex="-1" class="page">
+    {{ block "main" . }}{{ end }}
+  </main>
+  {{ partial "footer.html" . }}
+  {{ partial "chatbot.html" . }}
+  {{ partial "ui.html" . }}
+  <p class="sr-only" role="status" aria-live="polite" data-live></p>
+
+  <script src="{{ partial "asset.html" "js/main.js" }}" defer></script>
+  {{ block "scripts" . }}{{ end }}
+  <script src="{{ partial "asset.html" "js/chatbot.js" }}" defer></script>
+  <script src="{{ partial "asset.html" "js/account.js" }}" defer></script>
+  <script src="{{ partial "asset.html" "js/play.js" }}" defer></script>
+  <script src="{{ partial "asset.html" "js/bg.js" }}" defer></script>
+</body>
+</html>

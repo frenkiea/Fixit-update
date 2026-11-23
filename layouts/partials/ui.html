@@ -1,0 +1,133 @@
+  <!-- ===== Hộp thoại tài khoản: đăng nhập và đăng ký (account.js điều khiển) ===== -->
+  <dialog class="auth" data-auth aria-labelledby="auth-title">
+    <div class="auth-grid">
+      <div class="auth-side" aria-hidden="true">
+        <p class="auth-side-k">Thành viên FixIT</p>
+        <div class="mcard" data-mcard data-mcard-preview>
+          <div class="mcard-top"><img src="{{ "images/logo.svg" | relURL }}" alt="" width="36" height="36"><span>Thẻ thành viên</span><span class="mcard-no" data-mcard-no>FX-0000</span></div>
+          <div class="mcard-mid"><span class="mcard-ava" data-mcard-ava></span><div><p class="mcard-name" data-mcard-name>Tên của bạn</p><p class="mcard-level" data-mcard-since>Thành viên FixIT</p></div></div>
+          <div class="mcard-bot"><span><b data-mcard-orders>0</b> đơn đã đặt</span><span class="mcard-slogan">Fix it fast, built to last</span></div>
+        </div>
+        <ul class="auth-perks">
+          <li>Đặt lịch dịch vụ</li>
+          <li>Theo dõi tiến trình từng đơn</li>
+          <li>Xem lại các đơn đã đặt</li>
+        </ul>
+      </div>
+
+      <div class="auth-main">
+        <button class="btn btn--ghost btn--small auth-close" type="button" data-auth-close>Đóng</button>
+        <h2 class="auth-title" id="auth-title" data-auth-title>Chào mừng trở lại</h2>
+
+        <div class="auth-tabs" role="tablist" aria-label="Chọn đăng nhập hoặc đăng ký" data-auth-tabs>
+          <button type="button" role="tab" aria-selected="true" data-auth-tab="login">Đăng nhập</button>
+          <button type="button" role="tab" aria-selected="false" data-auth-tab="signup">Đăng ký</button>
+        </div>
+
+        <!-- Đăng nhập -->
+        <form class="auth-form" data-auth-login novalidate>
+          <div class="field">
+            <label for="au-name">Tên đăng nhập</label>
+            <input class="input" id="au-name" name="name" type="text" autocomplete="username" maxlength="20">
+          </div>
+          <div class="field">
+            <label for="au-pass">Mật khẩu</label>
+            <div class="inline-field">
+              <input class="input" id="au-pass" name="pass" type="password" autocomplete="current-password" maxlength="64">
+              <button class="btn btn--secondary" type="button" data-pass-toggle="au-pass" aria-pressed="false">Hiện</button>
+            </div>
+          </div>
+          <p class="field-error" data-login-err role="alert" hidden></p>
+          <button class="btn btn--primary auth-submit" type="submit">Đăng nhập</button>
+          <p class="auth-switch">Chưa có tài khoản? <button type="button" class="text-link" data-auth-tab="signup">Đăng ký trong 30 giây</button></p>
+        </form>
+
+        <!-- Đăng ký: 3 bước -->
+        <form class="auth-form" data-auth-signup novalidate hidden>
+          <ol class="auth-steps" aria-hidden="true"><li class="is-on"></li><li></li><li></li></ol>
+
+          <div class="auth-step" data-step="1">
+            <div class="field">
+              <label for="su-name">Bước 1 / 3 · Bạn muốn được gọi là gì?</label>
+              <input class="input" id="su-name" name="name" type="text" autocomplete="username" maxlength="20" placeholder="Ví dụ: Minh debug" aria-describedby="su-name-err">
+              <p class="field-hint">Từ 2 đến 20 ký tự. Tên này hiện trên thẻ thành viên.</p>
+              <p class="field-error" id="su-name-err" role="alert" hidden></p>
+            </div>
+            <div class="auth-nav"><button class="btn btn--primary" type="button" data-step-next>Tiếp tục</button></div>
+          </div>
+
+          <div class="auth-step" data-step="2" hidden>
+            <div class="field">
+              <label for="su-pass">Bước 2 / 3 · Đặt mật khẩu</label>
+              <div class="inline-field">
+                <input class="input" id="su-pass" name="pass" type="password" autocomplete="new-password" maxlength="64" aria-describedby="su-pass-msg">
+                <button class="btn btn--secondary" type="button" data-pass-toggle="su-pass" aria-pressed="false">Hiện</button>
+              </div>
+              <div class="meter" data-meter aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+              <p class="field-hint" id="su-pass-msg" data-meter-msg aria-live="polite">Ít nhất 6 ký tự.</p>
+            </div>
+            <div class="auth-nav"><button class="btn btn--ghost" type="button" data-step-back>Quay lại</button><button class="btn btn--primary" type="button" data-step-next>Tiếp tục</button></div>
+          </div>
+
+          <div class="auth-step" data-step="3" hidden>
+            <p class="auth-label">Bước 3 / 3 · Chọn hình đại diện và điều bạn quan tâm</p>
+            <div class="ava-pick">
+              <span class="ava-big" data-ava-preview></span>
+              <div>
+                <p class="field-hint">Hình được vẽ tự động từ một con số ngẫu nhiên.</p>
+                <button class="btn btn--secondary btn--small" type="button" data-ava-roll>Đổi kiểu khác</button>
+              </div>
+            </div>
+            <div class="chips" role="group" aria-label="Điều bạn quan tâm" data-major>
+              <button type="button" class="chip is-active" data-major-opt="Python" aria-pressed="true">Python</button>
+              <button type="button" class="chip" data-major-opt="C/C++" aria-pressed="false">C/C++</button>
+              <button type="button" class="chip" data-major-opt="Git và GitHub" aria-pressed="false">Git và GitHub</button>
+              <button type="button" class="chip" data-major-opt="Windows" aria-pressed="false">Windows</button>
+              <button type="button" class="chip" data-major-opt="Chọn laptop" aria-pressed="false">Chọn laptop</button>
+            </div>
+            <p class="field-error" data-signup-err role="alert" hidden></p>
+            <div class="auth-nav"><button class="btn btn--ghost" type="button" data-step-back>Quay lại</button><button class="btn btn--primary" type="submit">Tạo tài khoản</button></div>
+          </div>
+        </form>
+
+        <!-- Đăng ký xong -->
+        <div class="auth-done" data-auth-done hidden>
+          <p class="auth-done-k">Tài khoản đã sẵn sàng</p>
+          <h3 class="auth-done-h" tabindex="-1">Xong rồi, <span data-done-name></span></h3>
+          <p class="auth-done-t">Giờ bạn có thể đặt lịch. Mọi đơn đã đặt sẽ nằm ở trang thành viên để bạn theo dõi.</p>
+          <div class="auth-nav"><a class="btn btn--primary" href="{{ "account/" | relURL }}">Xem trang thành viên</a><button class="btn btn--secondary" type="button" data-auth-close>Tiếp tục xem web</button></div>
+        </div>
+
+        <p class="auth-note">Tài khoản mô phỏng: dữ liệu chỉ lưu trên trình duyệt này, không gửi đi đâu. Đừng dùng lại mật khẩu thật của bạn.</p>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ===== Bảng lệnh (Ctrl + K): tìm trang, dịch vụ, lệnh nhanh (play.js điều khiển) ===== -->
+  <dialog class="cmdk" data-cmdk aria-label="Bảng lệnh">
+    <div class="cmdk-box">
+      <label class="sr-only" for="cmdk-input">Tìm trang, dịch vụ hoặc lệnh</label>
+      <input class="cmdk-input" id="cmdk-input" type="text" autocomplete="off" placeholder="Tìm trang, dịch vụ hoặc lệnh" data-cmdk-input>
+      <ul class="cmdk-list" data-cmdk-list>
+        <li><a href="{{ site.Home.RelPermalink }}" data-k="trang chu home"><span>Trang chủ</span><em>Trang</em></a></li>
+        <li><a href="{{ "services/" | relURL }}" data-k="dich vu services bang gia"><span>Dịch vụ</span><em>Trang</em></a></li>
+        <li><a href="{{ "find-your-fix/" | relURL }}" data-k="chan doan loi find your fix"><span>Chẩn đoán</span><em>Trang</em></a></li>
+        <li><a href="{{ "student-pack/" | relURL }}" data-k="goi sinh vien student pack combo"><span>Gói sinh viên</span><em>Trang</em></a></li>
+        <li><a href="{{ "about/" | relURL }}" data-k="gioi thieu doi ngu about"><span>Giới thiệu</span><em>Trang</em></a></li>
+        <li><a href="{{ "contact/" | relURL }}" data-k="contact lien he zalo email"><span>Liên hệ</span><em>Trang</em></a></li>
+        <li><a href="{{ "faq/" | relURL }}" data-k="faq cau hoi thuong gap"><span>Câu hỏi thường gặp</span><em>Trang</em></a></li>
+        <li><a href="{{ "cart/" | relURL }}" data-k="gio hang cart dat lich"><span>Giỏ hàng</span><em>Trang</em></a></li>
+        <li><a href="{{ "track/" | relURL }}" data-k="theo doi don tra cuu track"><span>Theo dõi đơn</span><em>Trang</em></a></li>
+        <li><a href="{{ "account/" | relURL }}" data-k="thanh vien tai khoan don da dat lich su account"><span>Trang thành viên</span><em>Trang</em></a></li>
+        {{- /* Mỗi dịch vụ một dòng, lấy từ content/services/*.md; data-k là từ khóa tìm không dấu (trường search) */}}
+        {{- range (site.GetPage "/services").Pages.ByWeight }}
+        <li><a href="{{ .RelPermalink }}" data-k="{{ .Params.search }}"><span>{{ .Title }}</span><em>Dịch vụ</em></a></li>
+        {{- end }}
+        <li><button type="button" data-cmd="theme" data-k="giao dien sang toi dark light theme"><span>Đổi giao diện Sáng / Tối</span><em>Lệnh</em></button></li>
+        <li><button type="button" data-cmd="chat" data-k="tro ly chatbot hoi fixit"><span>Mở trợ lý Hỏi FixIT</span><em>Lệnh</em></button></li>
+        <li><button type="button" data-cmd="account" data-k="dang nhap dang ky tai khoan login"><span>Đăng nhập hoặc đăng ký</span><em>Lệnh</em></button></li>
+      </ul>
+      <p class="cmdk-empty" data-cmdk-empty hidden>Không có kết quả phù hợp.</p>
+      <p class="cmdk-foot"><kbd>↑</kbd><kbd>↓</kbd> để chọn <kbd>Enter</kbd> để mở <kbd>Esc</kbd> để đóng</p>
+    </div>
+  </dialog>
