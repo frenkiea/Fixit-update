@@ -178,12 +178,82 @@
     each('[data-cmdk-open]', function (btn) { btn.addEventListener('click', open); });
   }
 
+  /* ---------- 6. Nút "Đặt lịch" trên thanh tiêu đề dẫn tới đúng bước đang cần ----------
+     - Giỏ còn trống: tới trang Dịch vụ (bước 1), kèm dòng nhắc "Bước 1/3".
+     - Giỏ đã có món: tới thẳng Giỏ hàng, nơi có form chọn khung giờ (bước 2).
+     - Nơi cần tới chính là trang đang mở: không tải lại trang mà cuộn mượt tới đúng chỗ. */
+  var BOOK_HASH = '#chon-dich-vu';
+
+  /* Dòng nhắc ở đầu danh sách dịch vụ. Thêm món vào giỏ thì nó đổi sang bước 2. */
+  function showBookHint(list) {
+    var hint = document.querySelector('[data-book-hint]');
+    if (!hint) {
+      hint = document.createElement('p');
+      hint.className = 'book-hint';
+      hint.setAttribute('data-book-hint', '');
+      hint.setAttribute('role', 'status');           /* trình đọc màn hình đọc lại khi chữ đổi */
+      list.parentNode.insertBefore(hint, list);
+      /* chỉ gắn một lần, lúc vừa tạo dòng nhắc */
+      document.addEventListener('fixcart:added', function () {
+        var cartHref = document.querySelector('.header-cta').getAttribute('data-cart-href');
+        hint.innerHTML = '<b>Bước 2/3</b> Đã thêm vào giỏ. <a href="' + cartHref + '">Vào Giỏ hàng để chọn khung giờ</a>';
+      });
+    }
+    hint.innerHTML = '<b>Bước 1/3</b> Chọn dịch vụ bạn cần rồi bấm <b>Thêm giỏ</b>.';
+    return hint;
+  }
+
+  function scrollToSpot(spot) {
+    spot.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
+  }
+
+  function initBookButton() {
+    var btn = document.querySelector('.header-cta');
+    var Cart = window.FixCart;
+    if (!btn || !Cart) return;
+
+    /* Địa chỉ gốc của nút là trang Dịch vụ, ví dụ "../services/index.html".
+       Địa chỉ giỏ hàng nằm cùng cấp nên chỉ cần đổi "services/" thành "cart/". */
+    var servicesHref = btn.getAttribute('href');
+    var cartHref = servicesHref.replace('services/index.html', 'cart/index.html');
+    btn.setAttribute('data-cart-href', cartHref);
+
+    /* Chỗ để cuộn tới nếu đang đứng sẵn ở trang cần tới */
+    var serviceList = document.querySelector('[data-svc-filters]');   /* chỉ có ở trang Dịch vụ */
+    var cartApp = document.querySelector('[data-cart-app]');          /* chỉ có ở trang Giỏ hàng */
+
+    function update() {
+      var hasItems = Cart.read().length > 0;
+      btn.setAttribute('href', hasItems ? cartHref : servicesHref + BOOK_HASH);
+    }
+    update();
+    document.addEventListener('fixcart:change', update);   /* thêm hoặc bỏ món: đổi nơi tới ngay */
+
+    btn.addEventListener('click', function (e) {
+      var hasItems = Cart.read().length > 0;
+      if (hasItems && cartApp) {
+        e.preventDefault();
+        scrollToSpot(cartApp);
+      } else if (!hasItems && serviceList) {
+        e.preventDefault();
+        scrollToSpot(showBookHint(serviceList));   /* cuộn tới dòng nhắc, ngay trên danh sách */
+      }
+    });
+
+    /* Tới trang Dịch vụ bằng nút Đặt lịch (đường dẫn có #chon-dich-vu): hiện dòng nhắc rồi cuộn xuống danh sách */
+    if (serviceList && window.location.hash === BOOK_HASH) {
+      var hint = showBookHint(serviceList);
+      window.setTimeout(function () { scrollToSpot(hint); }, 300);   /* chờ trang dựng xong rồi mới cuộn */
+    }
+  }
+
   function init() {
     initCountdown();
     initSpotlight();
     initIdle();
     initScrollCalm();
     initPalette();
+    initBookButton();
   }
 
   if (document.readyState !== 'loading') init();
