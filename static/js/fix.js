@@ -107,13 +107,19 @@
     }
     if (r.also && r.also.length) {
       box.appendChild(el('h3', 'h2-sm', 'Có thể bạn cũng cần'));
-      var ul = el('ul', 'also-list');
+      /* Danh sách cả dòng là link (giống bảng giá ở trang Gói sinh viên): tên, giá và dấu › */
+      var ul = el('ul', 'link-list also-list');
       r.also.forEach(function (slug) {
         var s = services[slug]; if (!s) return;
         var li = el('li');
-        var link = el('a', 'text-link', s.title); link.href = s.url;
+        var link = el('a'); link.href = s.url;
+        link.appendChild(el('span', '', s.title));
+        var end = el('span', 'link-list-end');
+        end.appendChild(el('span', 'link-list-price', s.priceText));
+        var arrow = el('span', 'row-arrow', '›'); arrow.setAttribute('aria-hidden', 'true');
+        end.appendChild(arrow);
+        link.appendChild(end);
         li.appendChild(link);
-        li.appendChild(el('span', 'muted', s.priceText));
         ul.appendChild(li);
       });
       box.appendChild(ul);
@@ -154,7 +160,7 @@
       else { msg = 'Có ' + n + ' dấu hiệu: máy quá tải rõ rệt. Nên sao lưu dữ liệu và kiểm tra sớm.'; slug = 'laptop-health'; }
       while (out.firstChild) out.removeChild(out.firstChild);
       out.appendChild(el('span', null, msg + ' '));
-      if (slug && services[slug]) { var a = el('a', 'text-link', 'Xem ' + services[slug].title); a.href = services[slug].url; out.appendChild(a); }
+      if (slug && services[slug]) { var a = el('a', 'link-more', 'Xem ' + services[slug].title); a.href = services[slug].url; var ar = el('span', 'link-arrow', '›'); ar.setAttribute('aria-hidden', 'true'); a.appendChild(ar); out.appendChild(a); }
     };
     Array.prototype.forEach.call(boxes, function (b) { b.addEventListener('change', update); });
     update();

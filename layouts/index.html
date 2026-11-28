@@ -26,7 +26,7 @@
         <a class="btn btn--secondary" href="{{ "services/" | relURL }}">Xem {{ len $services }} dịch vụ</a>
       </div>
       <ul class="badges" aria-label="Cam kết">
-        <li tabindex="0" aria-describedby="tip-fast">Xử lý trong ngày<span class="tip" id="tip-fast" role="tooltip"><strong>Xử lý trong ngày</strong>Xử lý nhanh gọn trong thời gian không quá 1 tiếng.</span></li>
+        <li tabindex="0" aria-describedby="tip-fast">Xử lý trong ngày<span class="tip" id="tip-fast" role="tooltip"><strong>Xử lý trong ngày</strong>Xong ngay trong buổi hẹn, từ 15 đến 90 phút tùy dịch vụ.</span></li>
         <li tabindex="0" aria-describedby="tip-warranty">Bảo hành 7 ngày<span class="tip" id="tip-warranty" role="tooltip"><strong>Bảo hành 7 ngày</strong>Khách hàng được bảo hành dịch vụ trong vòng 7 ngày kể từ ngày sử dụng dịch vụ. Nếu lỗi phát sinh từ phía khách hàng, FixIT xin phép thu một khoản phí nhỏ cho quá trình sửa chữa. Các lỗi từ phía FixIT được bảo hành hoàn toàn miễn phí.</span></li>
         <li tabindex="0" aria-describedby="tip-price">Giá sinh viên<span class="tip" id="tip-price" role="tooltip"><strong>Giá sinh viên</strong>Mức giá dành riêng cho sinh viên, từ {{ partial "vnd.html" $cheapest.Params.price }} mỗi dịch vụ, báo rõ trước khi làm.</span></li>
       </ul>
@@ -82,7 +82,7 @@
       <div class="prose">
         <p>{{ index $t.story.paragraphs 0 }}</p><p>FixIT Student ra đời từ trải nghiệm đó: một nơi để sinh viên nhờ bạn cùng trường xử lý nhanh những lỗi công nghệ quen thuộc.</p>
       </div>
-      <p><a class="text-link" href="{{ "about/" | relURL }}">Gặp đội ngũ FixIT ↗</a></p>
+      <p><a class="link-more" href="{{ "about/" | relURL }}">Gặp đội ngũ FixIT<span class="link-arrow" aria-hidden="true">›</span></a></p>
     </div>
     <aside class="ab-spirit panel panel--tone aurora on-dark reveal" aria-label="Tinh thần FixIT">
       <p class="ab-spirit-label">Tinh thần FixIT</p>
@@ -194,7 +194,7 @@
     <div class="section-head reveal">
       <h2 id="faq-title">Câu hỏi thường gặp</h2>
       <p class="section-lead">Quy trình xử lý, chi phí và chính sách bảo hành. Không thấy câu trả lời, hãy hỏi trợ lý ở góc màn hình.</p>
-      <p class="section-more"><a class="text-link" href="{{ "faq/" | relURL }}">Xem tất cả câu hỏi</a></p>
+      <p class="section-more"><a class="link-more" href="{{ "faq/" | relURL }}">Xem tất cả câu hỏi<span class="link-arrow" aria-hidden="true">›</span></a></p>
     </div>
     
     <div class="faq-list reveal">

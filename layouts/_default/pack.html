@@ -86,8 +86,8 @@
       <div class="reveal">
         <h3 class="display-sm">Chuẩn bị nơi viết code</h3>
         <p class="section-lead">VS Code, Python và C/C++ được cài, cấu hình và chạy thử chương trình đầu tiên ngay trên máy của bạn, để bắt đầu làm đồ án mà không mất buổi nào vì lỗi cài đặt.</p>
-        <ul class="check-list">
-          {{ range $n := slice 0 1 2 }}{{ $s := index $pages $n }}<li><a class="text-link" href="{{ $s.RelPermalink }}">{{ $s.Title }}</a></li>{{ end }}
+        <ul class="link-list">
+          {{ range $n := slice 0 1 2 }}{{ $s := index $pages $n }}<li><a href="{{ $s.RelPermalink }}"><span>{{ $s.Title }}</span><span class="row-arrow" aria-hidden="true">›</span></a></li>{{ end }}
         </ul>
       </div>
     </div>
@@ -100,8 +100,8 @@
       <div class="reveal">
         <h3 class="display-sm">Giữ code và dữ liệu an toàn</h3>
         <p class="section-lead">Git & GitHub để nộp bài và làm việc nhóm, Kiểm tra sức khỏe laptop để biết máy còn khỏe không, và Sao lưu dữ liệu để bài tập luôn có thêm một bản sao.</p>
-        <ul class="check-list">
-          {{ range $n := slice 3 4 5 }}{{ $s := index $pages $n }}<li><a class="text-link" href="{{ $s.RelPermalink }}">{{ $s.Title }}</a></li>{{ end }}
+        <ul class="link-list">
+          {{ range $n := slice 3 4 5 }}{{ $s := index $pages $n }}<li><a href="{{ $s.RelPermalink }}"><span>{{ $s.Title }}</span><span class="row-arrow" aria-hidden="true">›</span></a></li>{{ end }}
         </ul>
       </div>
     </div>
@@ -126,24 +126,26 @@
   <div class="container split">
     <div class="split-main">
       <h2 class="h2-sm">So sánh với đặt lẻ</h2>
-      <div class="table-wrap">
+      {{- /* Bảng so giá kiểu danh sách: mỗi dòng là cả một link tới trang dịch vụ.
+             Tên chữ thường, cuối dòng có giá và dấu ›; rê chuột vào dòng thì cả dòng sáng lên. */}}
+      <div class="table-wrap price-table">
         <table class="table">
           <caption class="sr-only">Giá từng dịch vụ trong Gói sinh viên so với giá gói</caption>
           <thead>
-            <tr><th scope="col">Dịch vụ</th><th scope="col" class="num">Giá lẻ</th></tr>
+            <tr><th scope="col">Dịch vụ</th><th scope="col" class="num">Giá lẻ<span class="row-arrow is-ghost" aria-hidden="true">›</span></th></tr>
           </thead>
           <tbody>
-            {{ range .Params.includes }}
-              {{ $s := site.GetPage (printf "/services/%s" .) }}
-              <tr>
-                <th scope="row"><a class="text-link" href="{{ $s.RelPermalink }}">{{ $s.Title }}</a></th>
-                <td class="num">{{ partial "vnd.html" $s.Params.price }}</td>
+            {{ range $i, $slug := .Params.includes }}
+              {{ $s := site.GetPage (printf "/services/%s" $slug) }}
+              <tr class="price-row">
+                <th scope="row"><a class="price-link" href="{{ $s.RelPermalink }}">{{ $s.Title }}</a></th>
+                <td class="num">{{ partial "vnd.html" $s.Params.price }}<span class="row-arrow" aria-hidden="true">›</span></td>
               </tr>
             {{ end }}
           </tbody>
           <tfoot>
-            <tr><th scope="row">Tổng nếu đặt lẻ</th><td class="num">{{ partial "vnd.html" $sum }}</td></tr>
-            <tr class="table-total"><th scope="row">Giá Gói sinh viên</th><td class="num">{{ partial "vnd.html" $price }}</td></tr>
+            <tr class="price-sum"><th scope="row">Tổng nếu đặt lẻ</th><td class="num"><s>{{ partial "vnd.html" $sum }}</s><span class="row-arrow is-ghost" aria-hidden="true">›</span></td></tr>
+            <tr class="table-total"><th scope="row">Giá Gói sinh viên <span class="price-save">Tiết kiệm {{ partial "vnd.html" (sub $sum $price) }}</span></th><td class="num">{{ partial "vnd.html" $price }}<span class="row-arrow is-ghost" aria-hidden="true">›</span></td></tr>
           </tfoot>
         </table>
       </div>
@@ -165,7 +167,7 @@
           <button class="btn btn--primary btn--block" type="button" data-add-to-cart data-id="student-pack" data-title="Gói sinh viên" data-price="{{ $price }}">Đặt mua Gói sinh viên ({{ div $price 1000 }}k)</button>
           <button class="btn btn--secondary btn--block" type="button" data-open-chat data-chat-question="Gói sinh viên gồm những gì?">Hỏi trợ lý về gói</button>
         </div>
-        <p class="panel-foot"><a class="text-link" href="{{ "cart/" | relURL }}">Xem giỏ hàng</a></p>
+        <p class="panel-foot"><a class="link-more" href="{{ "cart/" | relURL }}">Xem giỏ hàng<span class="link-arrow" aria-hidden="true">›</span></a></p>
       </div>
     </aside>
   </div>

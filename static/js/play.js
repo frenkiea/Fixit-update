@@ -196,7 +196,7 @@
       /* chỉ gắn một lần, lúc vừa tạo dòng nhắc */
       document.addEventListener('fixcart:added', function () {
         var cartHref = document.querySelector('.header-cta').getAttribute('data-cart-href');
-        hint.innerHTML = '<b>Bước 2/3</b> Đã thêm vào giỏ. <a href="' + cartHref + '">Vào Giỏ hàng để chọn khung giờ</a>';
+        hint.innerHTML = '<b>Bước 2/3</b> Đã thêm vào giỏ. <a class="link-more" href="' + cartHref + '">Vào Giỏ hàng để chọn khung giờ<span class="link-arrow" aria-hidden="true">›</span></a>';
       });
     }
     hint.innerHTML = '<b>Bước 1/3</b> Chọn dịch vụ bạn cần rồi bấm <b>Thêm giỏ</b>.';

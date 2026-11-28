@@ -3,4 +3,4 @@
 {{- $pack := site.GetPage "/student-pack" -}}
 {{- $sum := 0 -}}
 {{- range $pack.Params.includes }}{{ $sum = add $sum (site.GetPage (printf "/services/%s" .)).Params.price }}{{ end -}}
-<p class="promo"><span>Gói sinh viên: {{ len $pack.Params.includes }} dịch vụ chỉ {{ partial "vnd.html" $pack.Params.price }}, tiết kiệm {{ partial "vnd.html" (sub $sum $pack.Params.price) }} so với mua lẻ.</span> <a href="{{ "student-pack/" | relURL }}">Xem gói</a></p>
+<p class="promo"><span>Gói sinh viên: {{ len $pack.Params.includes }} dịch vụ chỉ {{ partial "vnd.html" $pack.Params.price }}, tiết kiệm {{ partial "vnd.html" (sub $sum $pack.Params.price) }} so với mua lẻ.</span> <a class="link-more" href="{{ "student-pack/" | relURL }}">Xem gói<span class="link-arrow" aria-hidden="true">›</span></a></p>

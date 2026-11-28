@@ -5,7 +5,7 @@
 <section class="page-hero page-hero--split svc-hero">
   <div class="container page-hero-inner">
     <div class="ph-copy">
-    <p class="breadcrumb"><a class="text-link" href="{{ "services/" | relURL }}">Quay lại tất cả dịch vụ</a> <span aria-hidden="true">/</span> {{ .Params.groupLabel }}</p>
+    <p class="breadcrumb"><a class="link-back" href="{{ "services/" | relURL }}"><span class="link-arrow" aria-hidden="true">‹</span>Tất cả dịch vụ</a> <span aria-hidden="true">/</span> {{ .Params.groupLabel }}</p>
     <h1 class="display" data-split>{{ .Title }}</h1>
     <p class="lead">{{ .Params.summary }}</p>
     <dl class="svc-facts">
@@ -122,7 +122,7 @@
     <div class="grid-cards">
       {{ range first 3 $related }}{{ partial "service-card.html" . }}{{ end }}
     </div>
-    <p class="section-more"><a class="text-link" href="{{ "services/" | relURL }}">Xem tất cả {{ len (site.GetPage "/services").Pages }} dịch vụ</a></p>
+    <p class="section-more"><a class="link-more" href="{{ "services/" | relURL }}">Xem tất cả {{ len (site.GetPage "/services").Pages }} dịch vụ<span class="link-arrow" aria-hidden="true">›</span></a></p>
   </div>
 </section>
 {{ end }}

@@ -2482,3 +2482,110 @@ html.has-page-bg body { background: transparent; }
 .book-hint a { color: var(--color-accent); font-weight: var(--weight-bold); text-decoration: underline; text-underline-offset: 3px; }
 @keyframes book-hint-in { from { opacity: 0; transform: translateY(-6px); } }
 @media (prefers-reduced-motion: reduce) { .book-hint { animation: none; } }
+
+/* ===== Danh sách cả dòng là link (bảng so giá và danh sách dịch vụ ở trang Gói sinh viên) =====
+   Kiểu danh sách của Apple, Notion: tên chữ thường, không gạch chân, cuối dòng có dấu ›.
+   Rê chuột (hoặc dùng phím Tab tới) thì cả dòng sáng nền tím nhạt, tên và dấu › chuyển tím, dấu › nhích sang phải.
+   Cả dòng bấm được nhờ lớp phủ ::after của link trải kín dòng. */
+.row-arrow { display: inline-block; margin-left: var(--space-5); color: var(--color-muted); font-size: 1.25em; line-height: 1; transition: transform 0.25s var(--ease), color 0.25s var(--ease); }
+
+.row-arrow.is-ghost { visibility: hidden; }   /* dấu › tàng hình ở dòng tiêu đề và dòng tổng, để cột giá thẳng hàng */
+.price-table .price-row { position: relative; transition: background-color 0.25s var(--ease); }
+.price-link { color: var(--color-text); font-weight: var(--weight-semibold); text-decoration: none; transition: color 0.25s var(--ease); }
+.price-link::after { content: ""; position: absolute; inset: 0; }
+.price-link:focus-visible { outline: none; }
+.price-row:focus-within { outline: 2px solid var(--color-accent); outline-offset: -2px; }
+.price-row:hover, .price-row:focus-within { background: var(--surface-tint); }
+.price-row:hover .price-link, .price-row:focus-within .price-link,
+.price-row:hover .row-arrow, .price-row:focus-within .row-arrow { color: var(--color-accent); }
+.price-row:hover .row-arrow, .price-row:focus-within .row-arrow { transform: translateX(3px); }
+.price-sum td s { color: var(--color-muted); text-decoration-thickness: 1.5px; }
+.price-save {
+  display: inline-block; margin-left: var(--space-3); padding: 2px var(--space-4); border-radius: var(--radius-lg);
+  font-size: var(--text-sm); font-weight: var(--weight-bold); vertical-align: middle;
+  background: var(--fill-accent); color: var(--on-fill);
+}
+
+.link-list { margin: var(--space-9) 0 0; padding: 0; list-style: none; border: 1px solid var(--color-line); border-radius: var(--radius-md); overflow: hidden; background: var(--color-bg); }
+.link-list li + li { border-top: 1px solid var(--color-line); }
+.link-list a {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-5);
+  padding: var(--space-5) var(--space-9); color: var(--color-text); font-weight: var(--weight-semibold); text-decoration: none;
+  transition: background-color 0.25s var(--ease), color 0.25s var(--ease);
+}
+.link-list a:hover, .link-list a:focus-visible { background: var(--surface-tint); color: var(--color-accent); outline: none; }
+.link-list a:focus-visible { box-shadow: inset 0 0 0 2px var(--color-accent); }
+.link-list a:hover .row-arrow, .link-list a:focus-visible .row-arrow { color: var(--color-accent); transform: translateX(3px); }
+
+@media (max-width: 480px) {
+  .price-save { display: table; margin: var(--space-2) 0 0; }
+  .link-list a { padding-inline: var(--space-5); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .row-arrow { transition: none; }
+}
+
+/* Danh sách "Có thể bạn cũng cần" ở kết quả Chẩn đoán lỗi: cuối dòng có giá rồi tới dấu › */
+.also-list.link-list { margin-top: var(--space-4); border-top: 1px solid var(--color-line); }
+.also-list.link-list li { display: block; padding: 0; border-bottom: 0; }
+.link-list-end { display: inline-flex; align-items: center; white-space: nowrap; }
+.link-list-price { color: var(--color-muted); font-weight: var(--weight-semibold); font-variant-numeric: tabular-nums; }
+
+/* ===== Kiểu link mới cho cả web (thay chữ tím gạch chân đậm) =====
+   1. .text-link  : link nằm trong câu văn. Chữ màu như chữ xung quanh, gạch chân mảnh màu tím nhạt, cách chữ xa;
+                    rê chuột thì chữ và gạch chân chuyển tím đậm.
+   2. .link-more  : link đứng riêng ("Xem tất cả…", "Mở…"). Chữ tím đậm, không gạch chân, có dấu › nhích sang phải khi rê chuột.
+      .link-back  : link quay lại (đầu trang dịch vụ). Chữ xám, dấu ‹ nhích sang trái khi rê chuột.
+   3. .msg-link   : nút gợi ý trong khung trợ lý chat, dạng viên thuốc giống các ứng dụng nhắn tin.
+   4. Chân trang  : gạch chân mảnh mọc từ trái sang phải khi rê chuột. */
+.text-link {
+  color: inherit; font-weight: var(--weight-semibold);
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px;
+  text-decoration-color: color-mix(in srgb, var(--color-accent) 40%, transparent);
+  transition: color 0.2s var(--ease), text-decoration-color 0.2s var(--ease);
+}
+.text-link:hover, .text-link:focus-visible { color: var(--color-accent); text-decoration-color: var(--color-accent); text-decoration-thickness: 2px; }
+.on-dark .text-link { color: var(--white); text-decoration-color: color-mix(in srgb, var(--white) 45%, transparent); }
+.on-dark .text-link:hover { color: var(--white); text-decoration-color: var(--white); }
+.auth-switch .text-link { color: var(--color-accent); }              /* "Đăng ký trong 30 giây": lời mời hành động nên giữ màu tím */
+.prose a {
+  color: inherit; text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, var(--color-accent) 40%, transparent);
+}
+.prose a:hover { color: var(--color-accent); text-decoration-color: var(--color-accent); }
+
+.link-more, .link-back {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-weight: var(--weight-bold); text-decoration: none; border-radius: var(--radius-sm);
+  transition: color 0.2s var(--ease);
+}
+.link-more { color: var(--color-accent); }
+.link-back { color: var(--color-muted); font-weight: var(--weight-semibold); }
+.link-back:hover, .link-back:focus-visible { color: var(--color-accent); }
+.link-arrow { display: inline-block; font-size: 1.2em; line-height: 1; transition: transform 0.25s var(--ease); }
+.link-more:hover .link-arrow, .link-more:focus-visible .link-arrow { transform: translateX(3px); }
+.link-back:hover .link-arrow, .link-back:focus-visible .link-arrow { transform: translateX(-3px); }
+.on-dark .link-more, .promo .link-more { color: inherit; }
+.promo a.link-more { text-decoration: none; }
+.faq-item .link-more { font-size: var(--text-base); }
+
+.msg-link {
+  padding: 5px var(--space-5); border: 1px solid color-mix(in srgb, var(--color-accent) 40%, transparent);
+  border-radius: var(--radius-lg); background: transparent; color: var(--color-accent);
+  font-size: var(--text-sm); font-weight: var(--weight-semibold); text-decoration: none;
+  transition: background-color 0.2s var(--ease), border-color 0.2s var(--ease);
+}
+.msg-link:hover { color: var(--color-accent); background: var(--surface-tint); border-color: var(--color-accent); }
+.msg-link:disabled { border-color: var(--color-line); background: transparent; }
+.msg-links { gap: var(--space-3); }
+
+.footer-list a {
+  text-decoration: none; padding-bottom: 2px;
+  background: linear-gradient(currentColor, currentColor) left bottom / 0 1.5px no-repeat;
+  transition: background-size 0.3s var(--ease), color 0.2s var(--ease);
+}
+.footer-list a:hover, .footer-list a:focus-visible { text-decoration: none; background-size: 100% 1.5px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .link-arrow, .footer-list a { transition: none; }
+}
