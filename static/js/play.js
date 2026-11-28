@@ -247,6 +247,25 @@
     }
   }
 
+  /* ---------- 7. Video toàn màn hình trên điện thoại ----------
+     Video dịch vụ là khung ngang. Khi người dùng bấm toàn màn hình lúc cầm điện thoại dọc,
+     thử khóa màn hình sang ngang (giống YouTube). Trình duyệt nào không cho thì bỏ qua, CSS đã để
+     video hiện trọn khung (contain) nên vẫn xem được đầy đủ. Thoát toàn màn hình thì mở khóa xoay. */
+  function initVideoFullscreen() {
+    var orient = window.screen && window.screen.orientation;
+    if (!orient || !orient.lock) return;
+    function onChange() {
+      var el = document.fullscreenElement || document.webkitFullscreenElement;
+      if (el && el.tagName === 'VIDEO' && el.videoWidth > el.videoHeight) {
+        orient.lock('landscape').catch(function () {});
+      } else if (!el && orient.unlock) {
+        try { orient.unlock(); } catch (e) {}
+      }
+    }
+    document.addEventListener('fullscreenchange', onChange);
+    document.addEventListener('webkitfullscreenchange', onChange);
+  }
+
   function init() {
     initCountdown();
     initSpotlight();
@@ -254,6 +273,7 @@
     initScrollCalm();
     initPalette();
     initBookButton();
+    initVideoFullscreen();
   }
 
   if (document.readyState !== 'loading') init();

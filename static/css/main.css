@@ -466,7 +466,7 @@ select.input {
 
 /* Header dính ở đầu trang, nền hơi trong và làm mờ phần nội dung trôi phía sau */
 .site-header {
-  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50;
+  position: sticky; top: 0; z-index: 50;   /* dính sát mép trên; không dùng env(safe-area-inset-top) vì vài trình duyệt Android báo sai, làm header bị hở một khoảng */
   background: color-mix(in srgb, var(--color-bg) 84%, transparent);
   -webkit-backdrop-filter: saturate(160%) blur(16px); backdrop-filter: saturate(160%) blur(16px);
   border-bottom: 1px solid var(--color-line);
@@ -2588,4 +2588,53 @@ html.has-page-bg body { background: transparent; }
 
 @media (prefers-reduced-motion: reduce) {
   .link-arrow, .footer-list a { transition: none; }
+}
+
+/* ==========================================================================
+   Sửa lỗi khi xem bằng điện thoại thật
+   ========================================================================== */
+
+/* Video toàn màn hình: hiện trọn khung hình (contain), không phóng to cắt mất hai bên như "cover".
+   :fullscreen là chuẩn mới, :-webkit-full-screen cho Safari và trình duyệt Android cũ. */
+.media video:fullscreen { object-fit: contain; width: 100%; height: 100%; background: #000; }
+.media video:-webkit-full-screen { object-fit: contain; width: 100%; height: 100%; background: #000; }
+
+/* Khung chat: 100vh trên điện thoại tính cả phần bị thanh địa chỉ che, nên ô nhập bị khuất.
+   dvh = chiều cao thật đang thấy; dòng 100vh giữ lại cho trình duyệt cũ chưa hiểu dvh. */
+.chat-panel { height: min(600px, calc(100vh - 140px)); height: min(600px, calc(100dvh - 140px)); }
+@media (max-width: 768px) {
+  .chat-panel { height: min(600px, calc(100vh - 100px)); height: min(600px, calc(100dvh - 100px)); }
+}
+
+/* Chú thích của 3 nhãn cam kết: trên điện thoại không có chuột để rê, chạm vào nhãn (focus) cũng phải hiện */
+.badges li:focus .tip { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+
+/* Ô hỏi trợ lý: iPhone tự phóng to cả trang khi chạm vào ô nhập có chữ nhỏ hơn 16px, nên trên điện thoại để đúng 16px */
+@media (max-width: 768px) {
+  .chat-form .input { font-size: 16px; }
+}
+
+/* Vùng chạm tối thiểu khoảng 32px cho các link nhỏ đứng riêng (Xem gói, Tất cả dịch vụ):
+   thêm đệm trên dưới vô hình, chữ vẫn nằm nguyên chỗ nhờ margin âm bù lại */
+@media (pointer: coarse) {
+  .promo a.link-more, .link-back { display: inline-block; padding-block: 6px; margin-block: -6px; }
+}
+
+/* Điện thoại xoay ngang (màn thấp): nút chat cũng thu lại thành logo tròn như khi cầm dọc,
+   để không che mất một góc lớn nội dung */
+@media (max-height: 520px) and (pointer: coarse) {
+  .chat-launcher { padding: 4px; }
+  .chat-orb { width: 48px; height: 48px; }
+  .chat-launcher-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+
+/* Điện thoại không có phím Ctrl: nút "Tìm nhanh" ở footer chỉ hiện chữ, ẩn hai phím tắt */
+@media (pointer: coarse) {
+  .cmdk-hint kbd { display: none; }
+  .cmdk-foot { display: none; }   /* dòng hướng dẫn phím mũi tên, Enter, Esc: điện thoại không có các phím này */
+}
+
+/* Chừa chỗ cuối footer để nút chat tròn không che dòng chữ cuối cùng */
+@media (max-width: 768px) {
+  .footer-legal { padding-bottom: 72px; }
 }
