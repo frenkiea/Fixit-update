@@ -200,6 +200,13 @@
       if (box.parentElement) order = Array.prototype.indexOf.call(box.parentElement.children, box);
       if (order < 0) order = 0;
 
+      /* Giữ chỗ trước khi đếm: lúc này chữ trong el vẫn là số cuối (ví dụ 79.000đ) do trang in sẵn.
+         Đo chiều rộng đó rồi khóa cứng, để khi số chạy từ 0đ lên, ô không co giãn
+         theo từng chữ số và không đẩy các ô bên cạnh qua lại (hiện tượng giật "cà tửng"). */
+      if (getComputedStyle(el).display === 'inline') el.style.display = 'inline-block';   /* thẻ inline không nhận width */
+      el.style.width = el.getBoundingClientRect().width + 'px';   /* khóa cứng: số giữa chừng như 78.998đ có rộng hơn chút cũng không đẩy ô bên cạnh */
+      el.style.whiteSpace = 'nowrap';
+
       el.textContent = fmt === 'vnd' ? vnd(0) : '0';
       window.setTimeout(function () {
         var t0 = null;
